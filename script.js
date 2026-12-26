@@ -250,6 +250,38 @@ const projects = [
     links: { live: '', github: '', caseStudy: 'case-study.html?id=task-workflow' }
   },
   {
+    title: 'Monitor Retail',
+    summary: {
+      en: 'The follow-up to the KPI system. Three linked pages show Retail operations where something looks wrong and what to do about it. Each page is a single HTML file that opens offline, built by a tested Python pipeline.',
+      vi: 'Bước tiếp theo của hệ thống KPI. Ba trang nối nhau cho Khối Retail thấy chỗ nào đang bất thường và cần làm gì với nó. Mỗi trang là một file HTML mở được khi không có mạng, dựng bằng pipeline Python có test.'
+    },
+    items: [
+      { en: '<strong>KPI anomalies</strong> — flags stores and staff whose scores look off, gives the reason, and attaches an action: fix the data, ask the area manager, or keep watching',
+        vi: '<strong>KPI bất thường</strong> — chỉ ra cửa hàng, nhân viên có điểm lạ, nói rõ lý do và gắn việc cần làm: sửa số, hỏi quản lý khu vực hoặc theo dõi tiếp' },
+      { en: '<strong>Task setup</strong> — checks whether tasks and workflows are configured correctly, where a workflow has gaps, and what to improve',
+        vi: '<strong>Cấu hình task</strong> — soát task và workflow đã cấu hình đúng chưa, workflow hở ở đâu, nên cải tiến gì' },
+      { en: '<strong>Task execution</strong> — surfaces late tasks, bottleneck steps and overloaded stores',
+        vi: '<strong>Vận hành task</strong> — làm nổi task trễ, bước nghẽn và cửa hàng quá tải' }
+    ],
+    image: 'projects/monitor-retail.svg',
+    initial: 'M',
+    tags: ['Python', 'JavaScript', 'Anomaly detection', 'Task tracking'],
+    note: { en: 'Internal company system — illustrated with mockups', vi: 'Hệ thống nội bộ công ty — hình minh họa' },
+    links: { live: '', github: '', caseStudy: '' }
+  },
+  {
+    title: 'Combined Sales × KPI Dashboard',
+    summary: {
+      en: 'One of the control boards I built around the KPI system: it joins two separate dashboards (Sales + KPI) to surface a key insight — which stores have low sales but suspiciously high KPI, a flag for performance reviews.',
+      vi: 'Một trong các board kiểm soát tôi xây quanh hệ thống KPI: ghép hai dashboard riêng (Doanh số + KPI) để lộ ra insight then chốt — cửa hàng nào doanh số thấp nhưng KPI cao bất thường, cờ đỏ cho kỳ đánh giá hiệu suất.'
+    },
+    image: 'projects/sales-kpi.svg',
+    initial: 'C',
+    tags: ['Data joining', 'Cross-analytics', 'JavaScript'],
+    note: { en: 'Internal company system — illustrated with mockups', vi: 'Hệ thống nội bộ công ty — hình minh họa' },
+    links: { live: '', github: '', caseStudy: '' }
+  },
+  {
     title: { en: 'Operations Workflows', vi: 'Bộ Quy trình Vận hành' },
     summary: {
       en: "Standardized, auditable workflows I've built from zero — and keep improving — for recurring retail-operations events, separate from the daily task-execution system. Each breaks into assigned, tracked tasks so every site runs to the same standard. Four examples:",
@@ -272,18 +304,6 @@ const projects = [
     links: { live: '', github: '', caseStudy: '' }
   },
   {
-    title: 'Combined Sales × KPI Dashboard',
-    summary: {
-      en: 'One of the control boards I built around the KPI system: it joins two separate dashboards (Sales + KPI) to surface a key insight — which stores have low sales but suspiciously high KPI, a flag for performance reviews.',
-      vi: 'Một trong các board kiểm soát tôi xây quanh hệ thống KPI: ghép hai dashboard riêng (Doanh số + KPI) để lộ ra insight then chốt — cửa hàng nào doanh số thấp nhưng KPI cao bất thường, cờ đỏ cho kỳ đánh giá hiệu suất.'
-    },
-    image: 'projects/sales-kpi.svg',
-    initial: 'C',
-    tags: ['Data joining', 'Cross-analytics', 'JavaScript'],
-    note: { en: 'Internal company system — illustrated with mockups', vi: 'Hệ thống nội bộ công ty — hình minh họa' },
-    links: { live: '', github: '', caseStudy: '' }
-  },
-  {
     title: 'Bills Dashboard',
     summary: {
       en: 'Another control board in the KPI toolkit: turns raw payment-receipt files into a heatmap of bills × hour × weekday, plus a cash-deposit calculator. FastAPI backend + static frontend.',
@@ -296,28 +316,65 @@ const projects = [
     links: { live: '', github: '', caseStudy: '' }
   },
   {
-    title: { en: 'Hermes — Personal AI Agent', vi: 'Hermes — Agent AI Cá Nhân' },
+    title: { en: 'Skill Review Dashboard', vi: 'Dashboard Kế hoạch Xử lý Skill' },
     summary: {
-      en: "A self-hosted AI agent I built and run on Docker as my personal assistant — it reviews and drafts content, organizes my day-to-day and automates small recurring chores. Hermes helped review this site's copy; I checked and approved the final version.",
-      vi: 'Agent AI tôi tự xây và tự host trên Docker, làm trợ lý cá nhân — hỗ trợ review & soạn nội dung, sắp xếp việc hằng ngày và tự động hóa các việc nhỏ lặp lại. Hermes hỗ trợ rà soát câu chữ trang này; tôi kiểm tra và duyệt bản cuối.'
+      en: 'One board for cleaning up the Retail training-skill catalogue. Every skill gets a decision: keep, merge, cut, use as reference or review. The board flags duplicates and conflicts between documents and skills, and tracks the training plan and its results. It updates from Google Sheets and exports to Excel.',
+      vi: 'Một bảng duy nhất để dọn lại bộ skill đào tạo của Khối Retail. Mỗi skill có một quyết định: giữ, gộp, cắt, tham khảo hoặc review. Bảng chỉ ra chỗ trùng, chỗ tài liệu và skill mâu thuẫn, rồi theo dõi kế hoạch training và kết quả. Cập nhật từ Google Sheets, xuất được Excel.'
     },
-    image: 'projects/hermes-agent.svg',
-    initial: 'H',
-    badge: { en: 'Side project', vi: 'Dự án cá nhân' },
-    tags: ['AI agent', 'Docker', 'Self-hosted', 'Claude'],
+    image: 'projects/skill-plan.svg',
+    initial: 'S',
+    tags: ['JavaScript', 'Google Sheets', 'Excel export', 'Training'],
+    note: { en: 'Internal company system — illustrated with mockups', vi: 'Hệ thống nội bộ công ty — hình minh họa' },
     links: { live: '', github: '', caseStudy: '' }
   },
   {
-    title: { en: 'Chi Tiêu — Family Finance Hub', vi: 'Chi Tiêu — Dashboard Tài chính Gia đình' },
+    title: { en: 'Family Hub — Home Management App', vi: 'Family Hub — App Quản lý Việc nhà' },
     summary: {
-      en: 'A personal dashboard for family spending and household life: budget cycles, category charts, weekly meal plans, shopping lists and recurring chores — data lives in Google Sheets + Apps Script, and the whole app ships as one self-contained HTML file.',
-      vi: 'Dashboard cá nhân cho chi tiêu và sinh hoạt gia đình: chu kỳ ngân sách, biểu đồ danh mục, thực đơn tuần, danh sách đi chợ và việc nhà lặp lại — dữ liệu nằm trên Google Sheets + Apps Script, cả app đóng gói trong một file HTML duy nhất.'
+      en: 'The app my family uses every day to run the house, on our phones. I host it on a Mac mini at home. Try the demo: it is the same interface, filled with made-up data.',
+      vi: 'App cả nhà tôi dùng hằng ngày trên điện thoại để lo việc nhà, chạy trên máy Mac mini đặt tại nhà. Mời bạn bấm thử bản demo: đúng giao diện đó, với dữ liệu bịa.'
     },
-    image: 'projects/chitieu-hub.svg',
-    initial: '₫',
+    items: [
+      { en: '<strong>Money</strong> — income, spending against each budget, monthly and yearly reports',
+        vi: '<strong>Tiền</strong> — thu, chi so với hạn mức từng nhóm, báo cáo tháng và năm' },
+      { en: '<strong>Meals and shopping</strong> — plans three days of meals from saved dishes and sends missing ingredients to the shopping list',
+        vi: '<strong>Bữa ăn và đi chợ</strong> — tự lên món ba ngày từ món đã lưu, đưa nguyên liệu còn thiếu sang danh sách đi chợ' },
+      { en: '<strong>Home and family</strong> — chores, due dates, lunar-calendar anniversaries, family journal, trips',
+        vi: '<strong>Nhà cửa, gia đình</strong> — việc nhà, hạn giấy tờ, ngày giỗ và kỷ niệm theo âm lịch, nhật ký, chuyến đi' },
+      { en: '<strong>AI helper</strong> — answers questions about the house and proposes changes; nothing is saved until one of us approves it',
+        vi: '<strong>AI hỗ trợ</strong> — trả lời chuyện trong nhà và đề xuất thay đổi; có người bấm duyệt mới ghi' }
+    ],
+    image: 'projects/family-hub.webp',
+    initial: 'F',
     badge: { en: 'Side project', vi: 'Dự án cá nhân' },
-    tags: ['Python', 'JavaScript', 'Google Sheets', 'Apps Script'],
+    tags: ['JavaScript', 'Node.js', 'SQLite', 'AI', 'Self-hosted'],
+    note: { en: 'Demo is in Vietnamese and uses made-up data; its AI replies are scripted', vi: 'Bản demo dùng dữ liệu bịa, câu trả lời AI là kịch bản soạn sẵn' },
+    links: { live: 'demo/family-hub/', github: '', caseStudy: '' }
+  },
+  {
+    title: { en: 'Neo — Personal AI Assistant', vi: 'Neo — Trợ lý AI Cá nhân' },
+    summary: {
+      en: 'An AI assistant that runs around the clock on a Mac mini at home. The agent itself is the open-source Hermes Agent; I built the phone app around it, with my tasks, chat and knowledge base in one place. Neo fits tasks into my free hours, and its knowledge base keeps only what I approve.',
+      vi: 'Trợ lý AI chạy suốt ngày đêm trên máy Mac mini ở nhà. Phần agent là Hermes Agent mã nguồn mở; tôi xây app điện thoại bao quanh nó, gom việc cần làm, chat và kho tri thức về một chỗ. Neo tự xếp việc vào giờ rảnh, và kho tri thức chỉ giữ điều tôi đã duyệt.'
+    },
+    image: 'projects/neo-os.webp',
+    initial: 'N',
+    badge: { en: 'Side project', vi: 'Dự án cá nhân' },
+    tags: ['AI agent', 'Hermes Agent', 'Node.js', 'SQLite', 'Self-hosted'],
+    note: { en: 'Private app — screenshots use made-up data', vi: 'App riêng tư — ảnh chụp với dữ liệu bịa' },
     links: { live: '', github: '', caseStudy: '' }
+  },
+  {
+    title: { en: 'Teaching Planner', vi: 'Sổ tay Giảng dạy' },
+    summary: {
+      en: 'A planner I built for a college lecturer: today\'s classes, tasks for each class, exam duty and teaching hours per pay period. It reads the faculty timetable from Excel or a photo and picks out that lecturer\'s sessions, and it understands plain sentences such as "Thursday 13:30 faculty meeting".',
+      vi: 'Sổ tay tôi làm cho một giảng viên cao đẳng: buổi dạy hôm nay, việc theo từng lớp, lịch coi thi và số giờ dạy theo kỳ công. App đọc kế hoạch của khối từ Excel hoặc ảnh rồi tự nhặt ra buổi của người đó, và hiểu cả câu gõ thường như «thứ Năm 13:30 họp khoa».'
+    },
+    image: 'projects/hub-giang-vien.webp',
+    initial: 'T',
+    badge: { en: 'Side project', vi: 'Dự án cá nhân' },
+    tags: ['JavaScript', 'Python', 'Excel import', 'AI'],
+    note: { en: 'Demo is in Vietnamese and uses made-up data; any file you add returns the sample result', vi: 'Bản demo dùng dữ liệu bịa; thả tệp nào cũng ra kết quả mẫu' },
+    links: { live: 'demo/hub-giang-vien/', github: '', caseStudy: '' }
   },
   {
     title: 'Vivi Soul Landing Page',

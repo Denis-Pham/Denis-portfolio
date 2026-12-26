@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Sổ tay giảng dạy (demo)</title>
+<link rel="icon" type="image/svg+xml" href="hinh/so-tay.svg">
+<link rel="stylesheet" href="kieu.css">
+<link rel="stylesheet" href="kieu-man.css">
+<link rel="stylesheet" href="cham-chut.css">
+</head>
+<body>
+<p class="dai-demo">Bản demo, dữ liệu bịa · <a href="../../index.html?lang=vi#projects">Về portfolio</a></p>
+<div class="khung">
+  <nav class="dieu-huong" aria-label="Các màn chính">
+    <div class="thuong-hieu" aria-hidden="true"><span class="dau-sach"><svg class="hinh" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h18v24H8q-3 0-3-3V7q0-3 3-3zM10 4v24M5 23h21M17 4v10l3-2 3 2V4M14 18h8"/></svg></span><span class="ten-sach">Sổ tay<br>giảng dạy</span></div>
+    <ul data-nav></ul>
+    <p class="hoc-ky" data-phu><span data-ten-ky></span><br><span data-phien-ban></span></p>
+  </nav>
+  <main>
+    <section data-man="hom_nay" aria-label="Hôm nay"></section>
+    <section data-man="lich" aria-label="Lịch" hidden></section>
+    <section data-man="viec" aria-label="Việc" hidden></section>
+    <section data-man="lop" aria-label="Lớp" hidden></section>
+    <section data-man="gio_day" aria-label="Giờ dạy" hidden></section>
+    <section data-man="nhap" aria-label="Nhập kế hoạch" hidden></section>
+  </main>
+</div>
+<button type="button" class="nut nut-chinh nut-hoi" data-act="hoi-ai"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 1.5 4.5L13 10l-4.5 1.5L7 16l-1.5-4.5L1 10l4.5-1.5zM17 12l5 5-7 5-3-3zM18 18l-4 2M17 3v5M14.5 5.5h5"/></svg>Hỏi AI</button>
+<div id="bao" class="bao" role="status" aria-live="polite" hidden></div>
+
+<dialog class="hop" aria-label="Việc">
+  <form data-form="viec" novalidate>
+    <h2 data-tieu-de>Thêm việc</h2>
+    <label class="o">Tên việc<input data-o="ten" type="text" autocomplete="off" placeholder="Ví dụ: In phiếu bài tập"></label>
+    <p class="loi" data-loi role="alert" hidden>Chưa có tên việc. Gõ vài chữ để sau này dễ nhận ra nhé.</p>
+    <div class="hai-cot">
+      <label class="o">Hạn<input data-o="han" type="date"></label>
+      <label class="o">Lớp<select data-o="lop"></select></label>
+    </div>
+    <label class="o">Nhắc việc<select data-o="nhac"><option value="">Không nhắc</option><option value="truoc-1-ngay">Nhắc trước 1 ngày</option><option value="sang-hom-do">Nhắc sáng hôm đó</option></select></label>
+    <p data-phu data-ghi-nhac>Chỉ ghi chú trong sổ, chưa gửi nhắc về điện thoại.</p>
+    <div class="hang-nut"><button type="button" class="nut nut-nhat" data-act="huy">Huỷ</button><button type="submit" class="nut nut-chinh" data-act="luu">Lưu việc</button></div>
+  </form>
+</dialog>
+
+<dialog class="hop" aria-label="Mục lịch">
+  <form data-form="lich" novalidate>
+    <h2 data-tieu-de>Thêm vào lịch</h2>
+    <label class="o">Nội dung<input data-o="ten" type="text" autocomplete="off" placeholder="Ví dụ: Họp tổ bộ môn"></label>
+    <p class="loi" data-loi role="alert" hidden>Chưa có nội dung. Gõ vài chữ để dễ nhận ra nhé.</p>
+    <label class="o">Loại<select data-o="loai"><option value="coi-thi">Coi thi</option><option value="hoi-dong">Hội đồng</option><option value="hen">Hẹn sinh viên</option><option value="khac">Việc khác</option></select></label>
+    <div class="hai-cot">
+      <label class="o">Ngày<input data-o="ngay" type="date"></label>
+      <label class="o">Giờ<input data-o="gio" type="time"></label>
+    </div>
+    <div class="hang-nut"><button type="button" class="nut nut-nhat" data-act="huy">Huỷ</button><button type="submit" class="nut nut-chinh" data-act="luu">Lưu vào lịch</button></div>
+  </form>
+</dialog>
+
+<dialog class="hop" aria-label="Buổi dạy">
+  <form data-form="buoi" novalidate>
+    <h2 data-tieu-de>Đổi giờ, phòng</h2>
+    <p class="hop-phu" data-mo-ta></p>
+    <div class="hai-cot">
+      <label class="o">Giờ bắt đầu<input data-o="gio" type="time"></label>
+      <label class="o">Phòng<input data-o="phong" type="text" autocomplete="off" placeholder="Ví dụ: A203"></label>
+    </div>
+    <p class="hop-phu">Chỉ đổi riêng buổi này, các tuần khác giữ nguyên.</p>
+    <div class="hang-nut"><button type="button" class="nut nut-nhat" data-act="huy">Huỷ</button><button type="submit" class="nut nut-chinh" data-act="luu">Lưu</button></div>
+  </form>
+</dialog>
+
+<dialog class="hop" aria-label="Thêm buổi dạy">
+  <form data-form="them-buoi" novalidate>
+    <h2 data-tieu-de>Thêm buổi dạy</h2>
+    <label class="o">Lớp<input data-o="lop" type="text" autocomplete="off" list="ds-lop-buoi" placeholder="Gõ tên lớp, ví dụ: CĐ Dược 24A"></label>
+    <datalist id="ds-lop-buoi"></datalist>
+    <label class="o" hidden>Môn<input data-o="mon" type="text" autocomplete="off" placeholder="Ví dụ: Kỹ năng giao tiếp"></label>
+    <div class="hai-cot">
+      <label class="o">Ngày<input data-o="ngay" type="date"></label>
+      <label class="o">Giờ bắt đầu<input data-o="bat_dau" type="time"></label>
+    </div>
+    <div class="hai-cot">
+      <label class="o"><span data-nhan-so>Số tiết</span><input data-o="so" type="number" min="1" max="10" step="1" inputmode="numeric" placeholder="Ví dụ: 3"></label>
+      <label class="o">Phòng<input data-o="phong" type="text" autocomplete="off" placeholder="Ví dụ: A203"></label>
+    </div>
+    <label class="o">Lặp hằng tuần tới ngày (không bắt buộc)<input data-o="lap_den" type="date"></label>
+    <p class="loi" data-loi role="alert" hidden></p>
+    <div class="hang-nut"><button type="button" class="nut nut-nhat" data-act="huy">Huỷ</button><button type="submit" class="nut nut-chinh" data-act="luu">Thêm buổi</button></div>
+  </form>
+</dialog>
+
+<dialog class="hop" aria-label="Xoá buổi dạy">
+  <form data-form="xoa-buoi" novalidate>
+    <h2 data-tieu-de>Xoá buổi dạy</h2>
+    <p class="hop-phu" data-mo-ta></p>
+    <p>Buổi này thuộc chuỗi lặp hằng tuần. Chị muốn xoá:</p>
+    <button type="button" class="nut nut-chinh" data-act="xoa-mot">Chỉ buổi này</button>
+    <button type="button" class="nut nut-nhat" data-act="xoa-sau">Buổi này và các buổi sau của chuỗi</button>
+    <div class="hang-nut"><button type="button" class="nut nut-nhat" data-act="huy" autofocus>Huỷ</button></div>
+  </form>
+</dialog>
+
+<dialog class="hop" aria-label="Thông tin lớp">
+  <form data-form="lop" novalidate>
+    <h2 data-tieu-de>Sửa lớp</h2>
+    <p class="hop-phu" data-mo-ta></p>
+    <label class="o" data-chi-them hidden>Tên lớp<input data-o="ten" type="text" autocomplete="off" placeholder="Ví dụ: CĐ Dược 25A"></label>
+    <label class="o" data-chi-them hidden>Môn<input data-o="mon" type="text" autocomplete="off" placeholder="Ví dụ: Kỹ năng giao tiếp"></label>
+    <p class="loi" data-loi role="alert" hidden></p>
+    <label class="o">Lớp trưởng<input data-o="truong" type="text" autocomplete="off" placeholder="Họ tên lớp trưởng"></label>
+    <label class="o">Nhóm Zalo<input data-o="zalo" type="text" autocomplete="off" placeholder="Tên nhóm Zalo của lớp"></label>
+    <label class="o">Cách tính<select data-o="kieu"><option value="tiet">Tính theo tiết</option><option value="ca">Tính theo ca</option></select></label>
+    <div class="hang-nut"><button type="button" class="nut nut-nhat" data-act="huy">Huỷ</button><button type="submit" class="nut nut-chinh" data-act="luu">Lưu</button></div>
+  </form>
+</dialog>
+
+<dialog class="hop" aria-label="Xoá lớp">
+  <form data-form="xoa-lop" novalidate>
+    <h2 data-tieu-de>Xoá lớp</h2>
+    <p class="hop-phu" data-mo-ta></p>
+    <p data-tom-tat></p>
+    <div class="hang-nut"><button type="button" class="nut nut-nhat" data-act="huy" autofocus>Huỷ</button><button type="button" class="nut nut-chinh" data-act="xoa-lop-xn">Xoá lớp</button></div>
+  </form>
+</dialog>
+
+<dialog class="hop" data-hop-hoi aria-label="Hỏi AI">
+  <form data-hoi-ai novalidate>
+    <h2><svg class="hinh hinh-hoi" viewBox="0 0 36 36" aria-hidden="true"><path fill="var(--day-nen)" d="M8 13a10 10 0 0 1 20 0c0 6-5 7-5 13H13c0-6-5-7-5-13z"/><path d="M14 30h8M16 33h4M18 25V14M18 21q-8-2-6-9 8 0 6 9zM18 16q0-7 7-8 2 7-7 8z"/></svg>Hỏi AI</h2>
+    <p class="hop-phu">Hỏi về lịch, việc, giờ dạy; hoặc nhờ AI thêm buổi dạy, việc, mục lịch, lớp. AI chỉ điền sẵn, chị bấm Lưu mới ghi.</p>
+    <div class="goi-y" data-goi-y></div>
+    <label class="o">Câu hỏi<input data-o="hoi" type="text" autocomplete="off" enterkeyhint="send" placeholder="Gõ hoặc bấm mic trên bàn phím để nói…"></label>
+    <div class="tra-loi" data-tra-loi role="status" hidden></div>
+    <div class="hang-nut"><button type="button" class="nut nut-nhat" data-act="huy">Đóng</button><button type="submit" class="nut nut-chinh" data-act="hoi">Hỏi</button></div>
+  </form>
+</dialog>
+
+<script src="du-lieu.js"></script>
+<script src="app.js"></script>
+<script src="tien-ich.js"></script>
+<script src="man-hom-nay.js"></script>
+<script src="man-lich.js"></script>
+<script src="man-buoi.js"></script>
+<script src="man-viec.js"></script>
+<script src="man-lop-gio.js"></script>
+<script src="man-nhap.js"></script>
+<script src="nhap-nhanh.js"></script>
+<script src="ghi-lich.js"></script>
+<script src="hoi-ai.js"></script>
+<script src="gia-lap.js"></script>
+</body>
+</html>

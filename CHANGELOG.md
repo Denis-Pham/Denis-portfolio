@@ -55,6 +55,17 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-27] — Cập nhật mục Projects: 2 dự án Hasaki mới, 3 dự án cá nhân, 2 demo bấm thử
+**Agent/Người thực hiện:** Claude Code (Denis duyệt plan: hồ sơ chung, giữ cách kể, cập nhật cho đúng)
+**Files thay đổi:** script.js, index.html (bump ?v=20261227), style.css, projects/ (2 SVG + 3 webp mới), demo/family-hub/ + demo/hub-giang-vien/ (mới), cv.pdf + cv-vi.pdf (in lại)
+**Nội dung:**
+- **Hasaki, thêm 2 card:** Monitor Retail; Skill Review Dashboard (Dashboard Kế hoạch Xử lý Skill). Mô tả + hình vẽ, KHÔNG có số liệu hay tên thật.
+- **Cá nhân:** card "Chi Tiêu" → **Family Hub**; card "Hermes" (Docker) → **Neo**, ghi rõ phần agent là Hermes Agent mã nguồn mở; thêm **Teaching Planner / Sổ tay Giảng dạy**.
+- **2 demo tĩnh trong `demo/`:** giao diện thật của app, dữ liệu bịa; `gia-lap.js` thay `fetch` bằng máy chủ giả ngay trong trình duyệt nên không gọi ra ngoài, không lưu gì, tải lại trang là về như đầu.
+- **style.css:** `.project-items` thêm khoảng cách dưới (trước đó dính hàng tag ở card rộng); khi in, bỏ đệm cuối `#projects` để CV không ra trang trắng.
+- Không đổi: Experience, số "5+ internal tools", case study, Vivi Soul.
+**Lý do / ghi chú:** Demo là mã đã đóng gói từ repo riêng của từng app: muốn sửa thì sửa ở app rồi dựng lại, đừng sửa tay `trang.js`. Sửa demo phải giữ dữ liệu bịa. `projects/hermes-agent.svg` và `projects/chitieu-hub.svg` không còn card nào dùng, giữ lại.
+
 ## [2026-07-16] — Case study #2: Company-Wide Task Workflow System
 **Agent/Người thực hiện:** Claude Code (Denis: "dự án về hệ thống workflow không có nhỉ" → xác nhận card CÓ trên lưới nhưng thiếu case study riêng; Denis cung cấp dữ kiện: chạy trên hệ thống công ty, anh xây flowchart rồi config luồng, bắn task mỗi ngày cho nhân viên, vai trò chủ yếu là thiết kế luồng + config)
 **Files thay đổi:** case-study.js, script.js, index.html + case-study.html (bump ?v=20260716b), cv.pdf + cv-vi.pdf (in lại)

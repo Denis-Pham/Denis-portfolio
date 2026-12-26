@@ -10,7 +10,7 @@
 
 /* compact sub-item list inside a project card (used by the consolidated
    "Operations Workflows" card to list several workflows in one place) */
-.project-items { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.project-items { list-style: none; margin: 12px 0 16px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .project-items li { position: relative; padding-left: 18px; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .project-items li::before { content: ''; position: absolute; left: 2px; top: 7px; width: 6px; height: 6px; border-radius: 999px; background: linear-gradient(180deg, var(--grad-a), var(--grad-b)); }
 .project-items li strong { color: var(--fg); font-weight: 600; }
@@ -116,6 +116,8 @@
   #skills, #experience, #featured-project, #projects, #education {
     break-before: page !important; page-break-before: always !important;
   }
+  /* bottom padding here can spill past a full page and print a blank one before #education */
+  #projects { padding-bottom: 0 !important; }
   .timeline-item { padding-bottom: 18px !important; }
   a { color: black !important; text-decoration: underline; }
 }
