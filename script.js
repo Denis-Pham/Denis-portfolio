@@ -19,6 +19,8 @@ const urlLang = new URLSearchParams(location.search).get('lang');
 const LANG = (urlLang === 'en' || urlLang === 'vi')
   ? urlLang
   : (localStorage.getItem('lang') === 'vi' ? 'vi' : 'en');
+// Remember a ?lang= link like a button click, so demo / case-study round trips keep it.
+if (urlLang === LANG) localStorage.setItem('lang', LANG);
 document.documentElement.lang = LANG;
 const t = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v[LANG] : v;
 
@@ -796,6 +798,10 @@ document.querySelectorAll('.lang-toggle button').forEach(btn => {
   btn.addEventListener('click', () => {
     if (btn.dataset.lang === LANG) return;
     localStorage.setItem('lang', btn.dataset.lang);
+    // Drop ?lang= first, otherwise it would override the choice just made.
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
     location.reload();
   });
 });

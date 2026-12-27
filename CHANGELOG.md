@@ -55,12 +55,20 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-27] — Link có đuôi `?lang=` được nhớ như khi bấm nút ngôn ngữ
+**Agent/Người thực hiện:** Claude Code (Denis: "Sửa luôn trường hợp ?lang=vi rồi đẩy")
+**Files thay đổi:** script.js, index.html (bump ?v=20261227b)
+**Nội dung:**
+- Mở trang bằng `?lang=vi|en` thì lưu luôn lựa chọn đó, nên vào demo hay case study rồi quay về vẫn đúng ngôn ngữ.
+- Bấm nút EN/VI thì bỏ `?lang=` khỏi địa chỉ trước khi tải lại; trước đó địa chỉ đè lên lựa chọn nên nút bấm không ăn. Các đuôi khác (`?print=1`, `#projects`) giữ nguyên.
+**Lý do / ghi chú:** Lệnh in CV bằng `?print=1&lang=vi` vẫn dùng như cũ.
+
 ## [2026-12-27] — Sửa nút «Về portfolio» trong 2 demo: giữ đúng ngôn ngữ khách đang xem
 **Agent/Người thực hiện:** Claude Code (Denis: "Sửa rồi đẩy")
 **Files thay đổi:** demo/family-hub/index.html, demo/hub-giang-vien/index.html
 **Nội dung:**
 - Bỏ `?lang=vi` ghi cứng trong link quay về. Trước đó khách xem bản EN bị đưa về bản VI, và nút EN bấm không ăn vì `?lang=` trên địa chỉ được ưu tiên hơn lựa chọn đã lưu.
-**Lý do / ghi chú:** Giờ link quay về dùng lựa chọn đã lưu, mặc định EN. Giới hạn: mở thẳng trang bằng địa chỉ `?lang=vi` mà chưa bấm nút VI thì quay về sẽ là EN; trên site không có link nào như vậy.
+**Lý do / ghi chú:** Giờ link quay về dùng lựa chọn đã lưu, mặc định EN. (Trường hợp mở thẳng bằng `?lang=vi`: xem entry trên.)
 
 ## [2026-12-27] — Cập nhật mục Projects: 2 dự án Hasaki mới, 3 dự án cá nhân, 2 demo bấm thử
 **Agent/Người thực hiện:** Claude Code (Denis duyệt plan: hồ sơ chung, giữ cách kể, cập nhật cho đúng)
