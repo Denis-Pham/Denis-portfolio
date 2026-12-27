@@ -178,7 +178,7 @@ const CASE_STUDIES = {
     reflection: {
       title: { en: 'Reflection', vi: 'Nhìn lại' },
       quote: {
-        text: { en: "If one person owns the standard, the task, and the score, they can't drift apart. That alignment — not the dashboard — is what makes the loop work.", vi: 'Nếu một người làm chủ chuẩn, việc và điểm, chúng không thể lệch khỏi nhau. Chính sự nhất quán đó — chứ không phải dashboard — làm cho vòng lặp hoạt động.' },
+        text: { en: "When the same person looks after the standard, the task, and the score, it's easier to keep them aligned. For me, that alignment, more than the dashboard, is what helps the loop work.", vi: 'Khi cùng một người phụ trách chuẩn, việc và điểm, ba thứ dễ khớp nhau hơn. Với tôi, sự nhất quán đó giúp vòng lặp chạy được, hơn cả dashboard.' },
         cite: { en: 'Denis Pham, on the KPI system', vi: 'Phạm Mạnh Đức, về hệ thống KPI' }
       },
       lessons: {

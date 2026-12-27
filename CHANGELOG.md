@@ -59,6 +59,12 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-27] — Hạ giọng câu trích ở case KPI
+**Agent/Người thực hiện:** Claude Code (Denis: "Hạ giọng câu «một người làm chủ» rồi đẩy")
+**Files thay đổi:** case-study.js, case-study.html (bump case-study.js ?v=20261228d)
+**Nội dung:**
+- Câu trích ở mục Nhìn lại không còn khẳng định tuyệt đối («không thể lệch khỏi nhau» → «dễ khớp nhau hơn»); bản tiếng Anh sửa cùng ý.
+
 ## [2026-12-27] — Sửa 10 chỗ nhỏ sau vòng soát UX/UI
 **Agent/Người thực hiện:** Claude Code (Denis: "Sửa cả 10 chỗ", sau khi ChatGPT và Gemini soát bản mới)
 **Files thay đổi:** case-study.js, case-study.html, script.js, style.css, cv.pdf (in lại), index.html, cv.html, hai trang demo (bump style.css, script.js, case-study.js ?v=20261228c)
