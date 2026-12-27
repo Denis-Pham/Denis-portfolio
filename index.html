@@ -3,125 +3,1299 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Apply saved theme before paint to avoid a flash of the wrong mode.
+       Stored choice wins; otherwise follow the OS preference. -->
+  <script>
+    (function () {
+      // ?theme=dark|light wins (headless screenshot/print tooling, shareable links),
+      // then the saved choice, then the OS preference — same pattern as ?lang.
+      var qs = new URLSearchParams(location.search).get('theme');
+      var saved = (qs === 'dark' || qs === 'light') ? qs : localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark'
+        : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
   <title>Denis Pham — Operations Excellence &amp; Performance Management</title>
-  <meta name="description" content="Denis Pham runs the SOPs, daily store tasks and KPI scoring for 300+ stores in Hasaki's Cosmetics division. 10+ years in quality, operations and performance management.">
+  <meta name="description" content="Denis Pham — Operations Excellence & Performance Management. I design how 300+ Hasaki retail stores run, then build the systems that measure it: SOPs, task workflows, and daily KPI scoring.">
   <meta property="og:title" content="Denis Pham — Operations Excellence & Performance Management">
-  <meta property="og:description" content="SOPs, daily store tasks and KPI scoring for 300+ stores in Hasaki's Cosmetics division.">
+  <meta property="og:description" content="I design how 300+ Hasaki retail stores run, then build the systems that measure it: SOPs, task workflows, and daily KPI scoring.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://denis-pham.github.io/Denis-portfolio/">
-  <!-- og-image.png is rendered from og-image-src.html (command in that file's header) -->
+  <!-- og-image.png is rendered from og-image-src.html (regen command in that file's header) -->
   <meta property="og:image" content="https://denis-pham.github.io/Denis-portfolio/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Denis Pham, Operations Excellence & Performance Management. SOP, daily tasks, KPI score for 300+ stores.">
+  <meta property="og:image:alt" content="Denis Pham — Operations Excellence & Performance Management. 300+ retail stores tracked, KPI refresh daily, monthly report in ~30 minutes.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://denis-pham.github.io/Denis-portfolio/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#2563eb">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <!-- ?v= busts browser caches: bump it whenever a .js or .css file changes -->
-  <link rel="stylesheet" href="style.css?v=20261228c">
-  <!-- script.js fills in the page, so hold the first paint until it has run -->
-  <script defer blocking="render" src="figures.js?v=20261228"></script>
-  <script defer blocking="render" src="script.js?v=20261228c"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== Theme tokens (Light Professional) ===== */
+    :root {
+      /* Warm paper canvas (Notion-style) — page sits on soft off-white, cards on pure white */
+      --bg: #f6f5f4;
+      --surface: #ffffff;
+      --surface-2: #f5f5f4;
+      /* Barely-there layered shadows (Notion levels 1-2) */
+      --shadow-1: rgba(0,0,0,0.01) 0 0.2px 1px, rgba(0,0,0,0.02) 0 0.8px 3px, rgba(0,0,0,0.027) 0 2px 8px, rgba(0,0,0,0.04) 0 4px 18px;
+      --shadow-2: rgba(0,0,0,0.02) 0 1px 2px, rgba(0,0,0,0.03) 0 4px 8px, rgba(0,0,0,0.04) 0 10px 24px, rgba(0,0,0,0.05) 0 23px 52px;
+      --fg: #1c1b1a;
+      --muted: #6b6964;
+      --soft: #a8a5a0;
+      --border: #e6e4e0;
+      --border-strong: #d6d4d0;
+      --accent: #2563eb;            /* blue — professional, tech */
+      --accent-soft: #dbeafe;
+      --accent-dark: #1d4ed8;
+      --accent-2: #7c3aed;          /* violet — creative touch */
+      --accent-2-soft: #ede9fe;
+      --accent-2-dark: #6d28d9;
+      --accent-3: #0d9488;          /* teal — fresh */
+      --accent-3-soft: #ccfbf1;
+      --accent-4: #d97706;          /* amber — warm */
+      --accent-4-soft: #fef3c7;
+      /* glass surfaces — translucent so the 3D wireframe world shows through */
+      --surface-glass: rgba(255, 255, 255, 0.84);
+      --bg-glass: rgba(246, 245, 244, 0.62);
+      --nav-bg: rgba(246, 245, 244, 0.85);  /* sticky header backdrop */
+      --hero-top: rgba(255, 255, 255, 0.7);  /* hero gradient top stop */
+      /* gradient FILLS get their own tokens so dark mode can keep saturated,
+         AA-contrast fills while text accents go pastel (--accent) */
+      --grad-a: #2563eb; --grad-b: #7c3aed;
+      --grad-a-strong: #1d4ed8; --grad-b-strong: #6d28d9; /* hover: light darkens */
+      --cta-glow: 0 0 0 rgba(0,0,0,0);
+      --pill-glow: 0 2px 10px rgba(99, 70, 235, 0.25);
+      --num-glow: none;
+      --dot-idle: #c8c5bf;      /* dot-nav idle */
+      /* two-tier micro-label tracking (em so it scales with font-size) */
+      --track-kicker: 0.2em;    /* uppercase eyebrows/kickers */
+      --track-label: 0.08em;    /* uppercase data labels */
+      /* named tokens from the design-system handoff — theme-invariant.
+         case-study.html copies this whole :root block; keep the two in sync */
+      --font-display: 'Crimson Pro', Georgia, serif;
+      --font-body: 'Inter', -apple-system, system-ui, sans-serif;
+      --radius-sm: 7px; --radius-md: 10px; --radius-lg: 12px;
+      --radius-xl: 16px; --radius-2xl: 20px; --radius-pill: 999px;
+      --ease-signature: cubic-bezier(0.22, 1, 0.36, 1);
+      --text-kicker: 11px;      /* uppercase eyebrow/kicker size */
+      --text-label: 11.5px;     /* uppercase data-label size */
+    }
+
+    /* ===== Dark theme — flips the palette, every var-driven surface follows ===== */
+    :root[data-theme="dark"] {
+      --bg: #1a1a18;
+      --surface: #242321;
+      --surface-2: #2c2b28;
+      --shadow-1: rgba(0,0,0,0.20) 0 0.2px 1px, rgba(0,0,0,0.24) 0 0.8px 3px, rgba(0,0,0,0.30) 0 2px 8px, rgba(0,0,0,0.36) 0 4px 18px;
+      --shadow-2: rgba(0,0,0,0.30) 0 1px 2px, rgba(0,0,0,0.36) 0 4px 8px, rgba(0,0,0,0.44) 0 10px 24px, rgba(0,0,0,0.55) 0 23px 52px;
+      --fg: #ededeb;
+      --muted: #a4a09a;
+      --soft: #6f6c66;
+      --border: #36342f;
+      --border-strong: #4a4742;
+      --accent: #60a5fa;            /* brighter blue for contrast on dark */
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --accent-dark: #3b82f6;
+      --accent-2: #a78bfa;          /* violet */
+      --accent-2-soft: rgba(167, 139, 250, 0.16);
+      --accent-2-dark: #8b5cf6;
+      --accent-3: #2dd4bf;          /* teal */
+      --accent-3-soft: rgba(45, 212, 191, 0.16);
+      --accent-4: #fbbf24;          /* amber */
+      --accent-4-soft: rgba(251, 191, 36, 0.16);
+      --surface-glass: rgba(36, 35, 33, 0.84);
+      --bg-glass: rgba(26, 26, 24, 0.62);
+      --nav-bg: rgba(26, 26, 24, 0.85);
+      --hero-top: rgba(255, 255, 255, 0.03);
+      /* dark = design language, not inversion: fills stay saturated (white text
+         keeps AA), hover BRIGHTENS instead of darkening, key elements glow */
+      --grad-a: #2563eb; --grad-b: #7c3aed;
+      --grad-a-strong: #3b82f6; --grad-b-strong: #8b5cf6;
+      --cta-glow: 0 0 18px rgba(59, 130, 246, 0.30), 0 0 40px rgba(139, 92, 246, 0.15);
+      --pill-glow: 0 2px 10px rgba(0, 0, 0, 0.45), 0 0 16px rgba(96, 165, 250, 0.40);
+      --num-glow: 0 0 18px color-mix(in srgb, currentColor 45%, transparent);
+      --dot-idle: #4a4742;
+    }
+    /* dark: dot-nav tooltip would be white-on-white via --fg — re-anchor it */
+    :root[data-theme="dark"] .dot-nav a::after {
+      background: var(--surface-2); color: var(--fg);
+      border: 1px solid var(--border);
+    }
+
+    /* ===== Base ===== */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.65 'Inter', -apple-system, system-ui, sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+    img, svg { max-width: 100%; height: auto; }
+    /* Serif headings stay (portfolio signature) — tracking tightened per Notion's
+       "more negative the larger the size" display principle */
+    h1, h2, h3, h4 { font-family: 'Crimson Pro', Georgia, serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+    /* progressive enhancement — evens out 2-line wraps (VI headings run ~10-15% longer) */
+    h1, h2, h3 { text-wrap: balance; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-dark); }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 36px; }
+
+    /* ===== Buttons ===== */
+    button, .btn {
+      font: inherit; cursor: pointer;
+      padding: 11px 24px;
+      border-radius: 999px; /* Notion-style marketing pill CTAs */
+      font-weight: 500; font-size: 14px;
+      transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none;
+    }
+    .btn:active { transform: translateY(0) scale(0.97); transition-duration: 60ms; }
+    /* quality floor: visible keyboard focus everywhere, never on mouse click */
+    :is(a, button, .btn):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .btn:focus-visible, .theme-toggle:focus-visible, .lang-toggle button:focus-visible { outline-offset: 2px; border-radius: 999px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--grad-a), var(--grad-b)); color: white; border: 1px solid transparent;
+      position: relative; isolation: isolate; overflow: hidden;
+      box-shadow: var(--cta-glow);
+    }
+    /* CSS can't interpolate gradients — cross-fade a hover layer instead of snapping */
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(135deg, var(--grad-a-strong), var(--grad-b-strong));
+      opacity: 0;
+      transition: opacity 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover {
+      border-color: transparent;
+      color: white;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-2), var(--cta-glow);
+    }
+    .btn-secondary {
+      background: var(--surface); color: var(--fg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-1);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-link {
+      background: transparent; border: none; color: var(--accent);
+      padding: 11px 0; font-weight: 500;
+    }
+    .btn-link:hover { color: var(--accent-dark); }
+
+    /* ===== Nav ===== */
+    header.topnav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700; font-size: 20px;
+      color: var(--fg);
+      display: inline-flex; align-items: center;
+    }
+    .logo .dot { color: var(--accent); }
+    /* Short job title next to the logo — instant context for the 10s scan */
+    .logo-role {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.145em; text-transform: uppercase;
+      color: var(--muted);
+      margin-left: 12px; padding-left: 12px;
+      border-left: 1px solid var(--border);
+    }
+    @media (max-width: 760px) { .logo-role { display: none; } }
+
+    /* EN/VI language toggle — header + sidebar */
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border); border-radius: 999px;
+      overflow: hidden; background: var(--surface);
+    }
+    .lang-toggle button {
+      border: 0; background: none; cursor: pointer;
+      padding: 5px 11px; font: inherit;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    .lang-toggle button.active {
+      background: linear-gradient(135deg, var(--grad-a), var(--grad-b));
+      color: #fff;
+    }
+    /* Dark-mode toggle — sun/moon icon button, icon swapped via JS */
+    .theme-toggle {
+      margin-left: 22px;
+      width: 34px; height: 34px; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); border-radius: 999px;
+      background: var(--surface); color: var(--muted);
+      font-size: 15px; line-height: 1; cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .theme-toggle:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+    nav.links .lang-toggle { margin-left: 22px; }
+    nav.links { position: relative; display: flex; align-items: center; }
+    nav.links a {
+      color: var(--muted); margin-left: 28px; font-size: 14px;
+      font-weight: 500;
+      position: relative; z-index: 1; /* text above the scrollspy pill */
+    }
+    nav.links a:hover { color: var(--fg); }
+    /* scrollspy: THE blue pill itself travels to the section currently in view.
+       Rest position (hero) = Contact, so it still reads as the CTA. */
+    nav.links .nav-pill {
+      position: absolute; top: 50%; height: 32px;
+      transform: translateY(-50%);
+      background: linear-gradient(135deg, var(--grad-a), var(--grad-b));
+      border-radius: 999px;
+      left: 0; width: 0; opacity: 0;
+      box-shadow: var(--pill-glow);
+      transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1), width 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s;
+      pointer-events: none;
+      z-index: 0;
+    }
+    nav.links a.active-link, nav.links a.active-link:hover { color: #fff; }
+    /* No-JS / reduced-motion fallback: Contact keeps its solid CTA look */
+    nav.links a.contact-link {
+      background: linear-gradient(135deg, var(--grad-a), var(--grad-b));
+      color: #fff; border-radius: 999px; padding: 8px 18px;
+    }
+    nav.links a.contact-link:hover { color: #fff; }
+    /* once the spy is running, the pill takes over the CTA paint */
+    @media (min-width: 601px) {
+      body.spy-on nav.links a.contact-link { background: none; color: var(--muted); padding: 0; }
+      body.spy-on nav.links a.contact-link:hover { color: var(--fg); }
+      body.spy-on nav.links a.contact-link.active-link,
+      body.spy-on nav.links a.contact-link.active-link:hover { color: #fff; }
+    }
+
+    /* ===== Left dot nav — minimal vertical dots, active dot stretches into a pill ===== */
+    .dot-nav { display: none; }
+    @media (min-width: 1100px) {
+      .dot-nav {
+        display: flex; flex-direction: column; align-items: center; gap: 6px;
+        position: fixed; left: 22px; top: 50%;
+        transform: translateY(-50%);
+        z-index: 150;
+      }
+      .dot-nav a {
+        position: relative;
+        display: flex; align-items: center; justify-content: center;
+        width: 22px; padding: 6px 0;
+      }
+      .dot-nav .dot {
+        width: 9px; height: 9px; border-radius: 999px;
+        background: var(--dot-idle);
+        transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s, transform 0.2s;
+      }
+      .dot-nav a:hover .dot { background: var(--muted); transform: scale(1.35); }
+      /* active = the dot stretches tall and takes the gradient */
+      .dot-nav a.active .dot {
+        height: 30px;
+        transform: none;
+        background: linear-gradient(180deg, var(--grad-a), var(--grad-b));
+        box-shadow: var(--pill-glow);
+      }
+      /* section label appears beside the dot on hover */
+      .dot-nav a::after {
+        content: attr(data-label);
+        position: absolute; left: 28px; top: 50%;
+        transform: translateY(-50%) translateX(-6px);
+        background: var(--fg); color: #fff;
+        font-size: 11.5px; font-weight: 600;
+        padding: 4px 10px; border-radius: 6px;
+        white-space: nowrap;
+        opacity: 0; pointer-events: none;
+        transition: opacity 0.15s, transform 0.15s;
+      }
+      .dot-nav a:hover::after { opacity: 1; transform: translateY(-50%) translateX(0); }
+    }
+
+    /* ===== Sections ===== */
+    section { padding: 90px 0; position: relative; z-index: 1; } /* above #stage */
+    /* anchor CTAs land below the ~68px sticky header (native smooth scroll, no JS offset) */
+    section[id] { scroll-margin-top: 72px; }
+    section h2 {
+      font-size: clamp(32px, 4vw, 44px);
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+    }
+    .section-kicker {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px; letter-spacing: var(--track-kicker); text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 14px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 12px;
+    }
+    /* Short accent bar before each section kicker — borrowed from resume-modern */
+    .section-kicker::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 2px;
+      background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
+    }
+    .section-lede { color: var(--muted); font-size: 16px; max-width: 56ch; margin: 0 0 48px; }
+
+    /* Highlighted achievement numbers in bullets — accent + bold */
+    .metric {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    /* Notion-style text highlight — soft amber wash behind key phrases,
+       gives scanners an anchor without shouting */
+    .hl {
+      background: linear-gradient(transparent 52%, rgba(251, 191, 36, 0.32) 52%);
+      border-radius: 2px;
+      padding: 0 1px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 100px 0 80px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at top right, rgba(37, 99, 235, 0.07) 0%, transparent 50%),
+        radial-gradient(circle at 12% 85%, rgba(124, 58, 237, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 70% 100%, rgba(13, 148, 136, 0.05) 0%, transparent 40%),
+        linear-gradient(180deg, var(--hero-top) 0%, var(--bg-glass) 100%);
+      position: relative;
+    }
+    /* Subtle dot grid texture in hero — barely visible but adds depth */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.6), transparent 70%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.6), transparent 70%);
+      pointer-events: none;
+    }
+    .hero > .wrap { position: relative; z-index: 1; }
+
+    /* ===== Full-page 3D wireframe world (bg-3d.js) ===== */
+    #stage {
+      position: fixed; inset: 0;
+      z-index: 0;
+      pointer-events: none; /* content stays fully interactive */
+    }
+    @media (max-width: 900px) { #stage { display: none; } } /* mobile keeps the 2D page */
+
+    /* Hero stats — ONE divided evidence panel (was 4 separate glass cards) */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin: 30px 0 34px;
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-1);
+      overflow: hidden;
+    }
+    .hero-stats .stat {
+      background: transparent;
+      border: 0;
+      border-left: 1px solid var(--border);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 20px 22px 18px;
+      position: relative;
+    }
+    .hero-stats .stat:first-child { border-left: 0; }
+    /* In-flow accent tick — the sticker palette survives at a smaller dose */
+    .hero-stats .stat::before {
+      content: '';
+      position: static; display: block;
+      width: 24px; height: 3px; border-radius: 2px;
+      margin-bottom: 10px;
+      background: var(--accent);
+    }
+    .hero-stats .stat:nth-child(2)::before { background: var(--accent-2); }
+    .hero-stats .stat:nth-child(3)::before { background: var(--accent-3); }
+    .hero-stats .stat:nth-child(4)::before { background: var(--accent-4); }
+    .hero-stats .stat .stat-value {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: clamp(34px, 4.2vw, 50px);
+      color: var(--fg);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      /* count-up (0→300) must not jitter the panel width */
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .hero-stats .stat .stat-value .unit { color: var(--accent); }
+    .hero-stats .stat:nth-child(2) .stat-value .unit { color: var(--accent-2); }
+    .hero-stats .stat:nth-child(3) .stat-value .unit { color: var(--accent-3); }
+    .hero-stats .stat:nth-child(4) .stat-value .unit { color: var(--accent-4); }
+    .hero-stats .stat .stat-label {
+      font-size: 11.5px; letter-spacing: var(--track-label); text-transform: uppercase;
+      color: var(--muted); margin-top: 7px; font-weight: 500;
+    }
+    /* dark mode gives key numbers a soft self-colored glow (--num-glow: none in light) */
+    .hero-stats .stat .stat-value .unit,
+    .featured-metrics .metric-block .metric-value { text-shadow: var(--num-glow); }
+    /* "was" line — the struck-through old number tells the before/after story */
+    .stat-value .was, .metric-value .was {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.3px;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-bottom: 1px;
+    }
+
+    /* Tech chips — quick-scan stack right under stats */
+    .hero-tech {
+      margin-top: 28px;
+    }
+    .hero-tech .label {
+      font-size: 11px; letter-spacing: var(--track-kicker); text-transform: uppercase;
+      color: var(--muted); font-weight: 600;
+      margin-bottom: 12px; display: block;
+    }
+    .tech-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tech-chip {
+      font-size: 12.5px; padding: 5px 12px;
+      background: var(--accent-soft); color: var(--accent-dark);
+      border-radius: 999px; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .tech-chip:hover { background: var(--accent); color: white; transform: translateY(-1px); }
+    /* Alternate chip tints so the stack reads colorful, not monotone */
+    .tech-chips .tech-chip:nth-child(3n+2) { background: var(--accent-2-soft); color: var(--accent-2-dark); }
+    .tech-chips .tech-chip:nth-child(3n)   { background: var(--accent-3-soft); color: var(--accent-3); }
+    .tech-chips .tech-chip:nth-child(3n+2):hover { background: var(--accent-2); color: white; }
+    .tech-chips .tech-chip:nth-child(3n):hover   { background: var(--accent-3); color: white; }
+    .hero .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px;
+      background: var(--accent-soft); color: var(--accent-dark);
+      border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero .eyebrow::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50%      { opacity: 1; transform: scale(1.2); }
+    }
+    .hero h1 {
+      font-size: clamp(44px, 6.5vw, 76px);
+      line-height: 1.05;
+      margin: 0 0 14px;
+      letter-spacing: -0.035em;
+    }
+    /* role demoted to an uppercase kicker — the serif thesis line carries the hero */
+    .hero .role {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 0.17em; text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    /* tagline promoted to the thesis: serif, near-display size, fg color */
+    .hero .tagline {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: clamp(21px, 2.6vw, 30px);
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      color: var(--fg);
+      max-width: 44ch;
+      margin: 0 0 6px;
+    }
+    .hero .tagline strong { color: var(--accent); font-weight: 600; }
+    .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 24px;
+      padding-top: 28px; border-top: 1px solid var(--border);
+      font-size: 14px; color: var(--muted);
+    }
+    .hero-meta .meta-item { display: flex; align-items: center; gap: 8px; }
+    .hero-meta .meta-item strong { color: var(--fg); font-weight: 600; }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    /* The loop card — SOP → tasks → KPI as a vertical stepper */
+    .loop-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 22px 16px;
+      box-shadow: var(--shadow-2);
+    }
+    .loop-card .loop-label {
+      display: block;
+      font-size: 11px; letter-spacing: var(--track-kicker); text-transform: uppercase;
+      color: var(--accent); font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .loop-step { display: flex; gap: 13px; align-items: flex-start; }
+    .loop-num {
+      flex: none;
+      width: 30px; height: 30px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px;
+      background: var(--accent-soft); color: var(--accent-dark);
+    }
+    /* children: label(1) step(2) link(3) step(4) link(5) step(6) return(7) */
+    .loop-step:nth-child(4) .loop-num { background: var(--accent-2-soft); color: var(--accent-2-dark); }
+    .loop-step:nth-child(6) .loop-num { background: var(--accent-3-soft); color: var(--accent-3); }
+    .loop-body strong { display: block; font-size: 15.5px; letter-spacing: -0.01em; }
+    .loop-body small { color: var(--muted); font-size: 13px; line-height: 1.45; display: block; margin-top: 2px; }
+    .loop-link {
+      width: 2px; height: 18px;
+      margin: 4px 0 4px 14px;
+      background: repeating-linear-gradient(180deg, var(--border) 0 4px, transparent 4px 8px);
+    }
+    .loop-return {
+      margin-top: 16px; padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px; color: var(--muted);
+    }
+    .about-text p { margin: 0 0 16px; color: var(--fg); font-size: 17px; line-height: 1.75; max-width: 62ch; }
+
+    /* ===== SKILLS ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.2s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-1); }
+    .skill-card h3 { font-size: 18px; margin: 0 0 14px; font-family: 'Inter', sans-serif; font-weight: 600; }
+    .skill-card .skill-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px; background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px; font-size: 18px; font-weight: 700;
+    }
+    .skill-card ul { list-style: none; padding: 0; margin: 0; }
+    .skill-card li { padding: 6px 0; color: var(--muted); font-size: 14.5px; border-top: 1px solid var(--border); }
+    .skill-card li:first-child { border-top: none; }
+    /* Each skill card gets its own accent tint */
+    .skill-card:nth-child(4n+2) .skill-icon { background: var(--accent-2-soft); color: var(--accent-2); }
+    .skill-card:nth-child(4n+3) .skill-icon { background: var(--accent-3-soft); color: var(--accent-3); }
+    .skill-card:nth-child(4n)   .skill-icon { background: var(--accent-4-soft); color: var(--accent-4); }
+    .skill-card:nth-child(4n+2):hover { border-color: var(--accent-2); }
+    .skill-card:nth-child(4n+3):hover { border-color: var(--accent-3); }
+    .skill-card:nth-child(4n):hover   { border-color: var(--accent-4); }
+    /* Skills bento (6 cards → 3 clean rows): the thesis category leads at 4/6
+       width with a two-column list; sizes now encode priority, not decoration.
+       'screen and' keeps the print CV export on the base auto-fit grid. */
+    @media screen and (min-width: 901px) {
+      .skills-grid { grid-template-columns: repeat(6, 1fr); }
+      .skill-card { grid-column: span 3; }
+      .skill-card:first-child { grid-column: span 4; }
+      .skill-card:nth-child(2) { grid-column: span 2; }
+      .skill-card:first-child ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+      .skill-card:first-child li:nth-child(-n+2) { border-top: none; }
+      .skill-card:first-child h3 { font-size: 19px; }
+      .skill-card:first-child .skill-icon { width: 44px; height: 44px; font-size: 22px; }
+    }
+
+    /* ===== EXPERIENCE TIMELINE ===== */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item { position: relative; padding-bottom: 36px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -28px; top: 8px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--accent);
+    }
+    .timeline-item .period {
+      font-size: 12px; letter-spacing: 0.125em; text-transform: uppercase;
+      color: var(--accent); font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .timeline-item h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 19px; font-weight: 600; margin: 0 0 4px;
+      color: var(--fg);
+    }
+    .timeline-item .company { color: var(--muted); margin: 0 0 14px; font-size: 15px; display: flex; align-items: center; gap: 9px; }
+    /* Company brand badge — monogram in the brand's color (or a real logo img) */
+    .co-badge {
+      flex: none;
+      width: 26px; height: 26px; border-radius: 7px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      box-shadow: var(--shadow-1);
+    }
+    img.co-badge { object-fit: contain; background: var(--surface); border: 1px solid var(--border); }
+    .timeline-item ul { padding-left: 18px; margin: 0; color: var(--fg); max-width: 72ch; }
+    .timeline-item li { padding: 3px 0; font-size: 15px; line-height: 1.7; }
+
+    /* ===== FEATURED PROJECT ===== */
+    .featured-project { background: var(--surface-glass); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .featured-project-card {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: center;
+      /* the page's anchor artifact gets a true Notion white card — opaque
+         --surface stays solid above the 3D wireframe while the band is glass */
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-2);
+    }
+    .featured-project-thumb {
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface-2));
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent);
+      font-family: 'Crimson Pro', serif; font-size: 56px;
+    }
+    .featured-project-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .featured-project-content h3 {
+      font-size: clamp(26px, 3vw, 34px);
+      margin: 8px 0 14px;
+    }
+    .featured-project-content p { color: var(--muted); font-size: 16px; margin: 0 0 22px; line-height: 1.7; max-width: 60ch; }
+    .featured-project-content .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+    .tag {
+      font-size: 12px; padding: 4px 11px;
+      font-weight: 500;
+      background: var(--surface-2); color: var(--muted); /* fallback — JS paints per-tech colors */
+      border-radius: 999px; border: 1px solid var(--border);
+      line-height: 1.5;
+      white-space: nowrap; /* a tag never breaks across lines — the row wraps instead */
+    }
+    .featured-project-content .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Featured project metrics — bento tiles inside the white card */
+    .featured-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      align-items: stretch;
+      margin: 20px 0 24px;
+      padding: 0;
+    }
+    .featured-metrics .metric-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px 12px;
+      /* flex-end keeps blocks without a "was" line baseline-aligned with those that have one */
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .featured-metrics .metric-block .metric-value {
+      font-family: 'Crimson Pro', serif;
+      font-size: 22px; font-weight: 600; color: var(--accent);
+      line-height: 1.1;
+    }
+    .featured-metrics .metric-block:nth-child(2) .metric-value { color: var(--accent-2); }
+    .featured-metrics .metric-block:nth-child(3) .metric-value { color: var(--accent-3); }
+    .featured-metrics .metric-block .metric-label {
+      font-size: 11px; letter-spacing: var(--track-label); text-transform: uppercase;
+      color: var(--muted); margin-top: 4px; font-weight: 500;
+    }
+
+    /* Skill card — slightly more refined */
+    .skill-card .skill-icon {
+      width: 40px; height: 40px;
+      font-size: 20px;
+      border-radius: 10px;
+    }
+    .skill-card { padding: 22px 22px 18px; }
+    .skill-card h3 { font-size: 17px; margin-bottom: 12px; }
+    .skill-card li { font-size: 13.5px; padding: 7px 0; }
+
+    /* ===== PROJECTS GRID ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.25s;
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-2); }
+    .project-thumb {
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface-2));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent);
+      font-family: 'Crimson Pro', serif; font-size: 38px;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .project-body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+    .project-body h3 { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 600; margin: 0 0 8px; }
+    .project-body p { color: var(--muted); font-size: 14px; margin: 0 0 16px; flex: 1; line-height: 1.65; }
+    /* tags pinned to the card bottom so rows line up across cards */
+    .project-body .tags { display: flex; flex-wrap: wrap; margin-top: auto; gap: 7px; }
+    .project-body .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .project-body .actions a { font-size: 13px; padding: 0; }
+    /* quiet "Side project" pill above the title — decorative, never accent-painted */
+    .project-badge {
+      display: inline-block; align-self: flex-start;
+      font-size: 10px; font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase;
+      color: var(--soft); background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 3px 9px; margin: 0 0 10px;
+    }
+    /* confidentiality note under the tags — must not inherit p's flex:1 stretch */
+    .project-body .project-note { flex: 0 0 auto; margin: 12px 0 0; font-size: 12px; color: var(--soft); }
+    /* Projects bento: card 0 leads full-width & horizontal, items[]-cards go
+       double-width (classes set data-driven in script.js renderProjects).
+       'screen and' keeps the printed CV grid untouched. */
+    @media screen and (min-width: 1000px) {
+      .projects-grid { grid-template-columns: repeat(3, 1fr); }
+      .project-card--lead { grid-column: 1 / -1; flex-direction: row; }
+      .project-card--lead .project-thumb { width: 38%; flex: none; aspect-ratio: auto; border-bottom: none; border-right: 1px solid var(--border); }
+      .project-card--lead .project-body { padding: 26px 30px; }
+      .project-card--lead .project-body h3 { font-size: 20px; }
+      .project-card--lead .project-body p { font-size: 15px; max-width: 62ch; }
+      .project-card--wide { grid-column: span 2; }
+      .project-card--wide .project-items { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+    }
+
+    /* ===== EDUCATION ===== */
+    .education-list { display: grid; gap: 14px; }
+    .education-item {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .education-item .school { font-weight: 600; color: var(--fg); }
+    .education-item .degree { color: var(--muted); font-size: 14.5px; }
+    .education-item .year { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: var(--track-label); }
+
+    /* ===== CONTACT CTA ===== */
+    .contact {
+      text-align: center;
+      background:
+        radial-gradient(circle at 18% 25%, rgba(37, 99, 235, 0.06), transparent 45%),
+        radial-gradient(circle at 82% 70%, rgba(124, 58, 237, 0.06), transparent 45%),
+        var(--surface-glass);
+      border-top: 1px solid var(--border);
+    }
+    .contact h2 { font-size: clamp(36px, 4.5vw, 54px); margin: 0 0 14px; }
+    /* :not() keeps this from beating .section-kicker on specificity —
+       without it the Contact kicker rendered as 17px grey body text */
+    .contact p:not(.section-kicker) { color: var(--muted); font-size: 17px; margin: 0 0 36px; }
+    .contact .wrap > p:not(.section-kicker):not(.email-plain) { max-width: 54ch; margin-left: auto; margin-right: auto; }
+    .contact-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .contact .email-plain { margin: 22px 0 0; font-size: 15px; color: var(--muted); }
+    .contact .email-plain a { font-weight: 600; }
+
+    /* ===== FOOTER ===== */
+    footer.site {
+      padding: 28px 0; color: var(--muted); font-size: 13px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    footer.site a { color: var(--muted); margin: 0 8px; }
+    footer.site a:hover { color: var(--accent); }
+
+    /* ===== Credibility strip (below hero) — employers at a glance ===== */
+    .cred {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border); /* hero's own border-bottom is the top hairline */
+      background: var(--surface-glass);
+      position: relative; z-index: 1;
+    }
+    .cred-inner { display: flex; align-items: center; gap: 18px 30px; flex-wrap: wrap; }
+    .cred-label {
+      font-size: var(--text-kicker); letter-spacing: var(--track-kicker); text-transform: uppercase;
+      color: var(--muted); font-weight: 600;
+    }
+    .cred-list { list-style: none; display: flex; flex-wrap: wrap; gap: 14px 24px; padding: 0; margin: 0; }
+    .cred-item { display: inline-flex; align-items: center; gap: 9px; }
+    .cred-name { font-size: 14px; font-weight: 600; color: var(--fg); }
+
+    /* ===== About extras — working principles + fit panel ===== */
+    .about-extra {
+      display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px;
+      margin-top: 48px; padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .sub-h { font-family: var(--font-display); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; margin: 0 0 20px; }
+    .principles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
+    .principle { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+    .principle-num {
+      font-family: var(--font-display); font-weight: 600; font-size: 15px;
+      color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 2px;
+    }
+    .principle h4 { font-size: 15.5px; font-weight: 600; margin: 0 0 5px; color: var(--fg); letter-spacing: -0.01em; font-family: var(--font-body); }
+    .principle p { font-size: 14px; color: var(--muted); line-height: 1.6; margin: 0; }
+    .goodfit {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px; align-self: start;
+    }
+    .goodfit-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+    .goodfit-list li { position: relative; padding-left: 26px; font-size: 14.5px; line-height: 1.55; color: var(--fg); }
+    .goodfit-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--accent-3); font-weight: 700; }
+
+    /* ===== Featured evidence — Context · Problem · My role ===== */
+    .evidence { margin: 0 0 22px; display: grid; gap: 0; }
+    .evidence > div {
+      display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: start;
+      padding: 12px 0; border-top: 1px solid var(--border);
+    }
+    .evidence dt {
+      font-size: var(--text-kicker); letter-spacing: var(--track-label); text-transform: uppercase;
+      color: var(--accent); font-weight: 600; padding-top: 2px;
+    }
+    .evidence dd { margin: 0; font-size: 14px; color: var(--fg); line-height: 1.6; }
+    .featured-cta { margin-top: 22px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .featured-cta-note { font-size: var(--text-kicker); letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+
+    /* ===== Contact extras — availability, reasons, what-next ===== */
+    .contact-avail { display: flex; justify-content: center; margin-bottom: 20px; }
+    /* same pill treatment as the hero eyebrow (pulsing availability dot) */
+    .avail-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px;
+      background: var(--accent-soft); color: var(--accent-dark);
+      border-radius: var(--radius-pill);
+      font-size: 12px; font-weight: 600;
+    }
+    .avail-badge::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .contact-reasons {
+      list-style: none; padding: 0; margin: 26px auto 30px;
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 720px;
+    }
+    .contact-reasons li {
+      font-size: 13.5px; font-weight: 500; color: var(--fg);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-pill); padding: 8px 16px;
+      box-shadow: var(--shadow-1);
+    }
+    .contact p.contact-next { font-size: 14px; margin: 22px auto 0; }
+
+    /* ===== Mobile nav — burger + slide-down menu (≤820px) ===== */
+    .nav-mobile-tools { display: none; align-items: center; gap: 10px; }
+    .nav-mobile-tools .theme-toggle { margin-left: 0; width: 44px; height: 44px; }
+    .nav-burger {
+      width: 44px; height: 44px; padding: 0; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-pill);
+    }
+    .burger { position: relative; width: 18px; height: 14px; display: inline-block; }
+    .burger i {
+      position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px;
+      background: var(--fg);
+      transition: transform 0.25s var(--ease-signature), opacity 0.2s;
+    }
+    .burger i:nth-child(1) { top: 0; }
+    .burger i:nth-child(2) { top: 6px; }
+    .burger i:nth-child(3) { top: 12px; }
+    .burger.is-open i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .burger.is-open i:nth-child(2) { opacity: 0; }
+    .burger.is-open i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .mobile-menu { border-top: 1px solid var(--border); background: var(--surface); padding: 8px 24px 18px; }
+    .mobile-menu nav { display: flex; flex-direction: column; }
+    .mobile-menu nav a {
+      padding: 14px 4px; font-size: 16px; font-weight: 500; color: var(--fg);
+      border-bottom: 1px solid var(--border);
+      min-height: 44px; display: flex; align-items: center;
+    }
+    .mobile-menu nav a.mm-contact { color: var(--accent); font-weight: 600; border-bottom: none; }
+    .mobile-menu-foot { margin-top: 14px; }
+    @media (max-width: 820px) {
+      nav.links { display: none; }
+      .nav-mobile-tools { display: flex; }
+    }
+    @media (min-width: 821px) { .mobile-menu { display: none !important; } }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .wrap { padding: 0 24px; }
+      section { padding: 70px 0; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      /* 2-col fold of the divided panel: reset left hairlines per row, add row divider */
+      .hero-stats .stat:nth-child(odd) { border-left: 0; }
+      .hero-stats .stat:nth-child(n+3) { border-top: 1px solid var(--border); }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .about-extra { grid-template-columns: 1fr; gap: 32px; }
+      .loop-card { max-width: 380px; }
+      .featured-project-card { grid-template-columns: 1fr; gap: 28px; }
+      nav.links a { margin-left: 18px; font-size: 13px; }
+    }
+    @media (max-width: 620px) {
+      .principles-grid { grid-template-columns: 1fr; }
+      .evidence > div { grid-template-columns: 1fr; gap: 3px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 18px; }
+      section { padding: 56px 0; }
+      .hero { padding: 60px 0 56px; }
+      .hero .cta .btn { width: 100%; justify-content: center; }
+      .hero-meta { flex-direction: column; gap: 10px; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); } /* gap stays 0 — hairline dividers, not gaps */
+      .hero-stats .stat { padding: 14px 14px 12px; }
+      .featured-project-card { padding: 22px 18px; }
+      .hero-stats .stat .stat-value { font-size: 27px; } /* "3d → 30m" must fit a half-width card */
+      .featured-metrics { grid-template-columns: 1fr; gap: 12px; }
+      /* (inline nav rules removed — nav.links is fully hidden ≤820px, replaced by the burger menu) */
+      .timeline { padding-left: 22px; }
+      .timeline-item::before { left: -22px; }
+      .education-item { flex-direction: column; gap: 4px; }
+    }
+
+    /* ===== Reduced motion — quality floor ===== */
+    /* scroll-fx.js and bg-3d.js gate their own animation; this covers the CSS side:
+       the infinite eyebrow pulse, smooth scroll, and every transition/keyframe. */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero .eyebrow::before { animation: none; opacity: 1; transform: none; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- English text lives here; the Vietnamese version of each line is in UI_I18N (script.js) -->
-  <header class="topbar">
-    <div class="wrap topbar-in">
-      <a class="logo" href="#about">Denis Pham</a>
-      <nav class="links" aria-label="Sections">
-        <a href="#featured-project">Systems</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Try it</a>
+  <!-- Full-page 3D wireframe world (bg-3d.js) — fixed behind all content -->
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <!-- Reading progress bar (scroll-fx.js drives scaleX) -->
+  <div id="progress" aria-hidden="true"></div>
+
+  <!-- ===== LEFT DOT NAV (≥1100px) — minimal section dots, active dot stretches ===== -->
+  <nav class="dot-nav" aria-label="Section navigation">
+    <a href="#about" data-label="About"><span class="dot"></span></a>
+    <a href="#skills" data-label="Skills"><span class="dot"></span></a>
+    <a href="#experience" data-label="Experience"><span class="dot"></span></a>
+    <a href="#projects" data-label="Projects"><span class="dot"></span></a>
+    <a href="#education" data-label="Education"><span class="dot"></span></a>
+    <a href="#contact" data-label="Contact"><span class="dot"></span></a>
+  </nav>
+
+  <!-- ===== NAV ===== -->
+  <header class="topnav">
+    <div class="wrap nav-inner">
+      <span class="logo"><span class="logo-name">Denis Pham</span><span class="dot">.</span><span class="logo-role">Operations Excellence</span></span>
+      <nav class="links">
+        <a href="#about">About</a>
         <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="contact-link">Contact</a>
+        <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="vi">VI</button>
+        </div>
       </nav>
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-label="English">EN</button>
-        <button type="button" data-lang="vi" aria-label="Tiếng Việt">VI</button>
+      <!-- ≤820px: compact tools cluster replaces the inline links -->
+      <div class="nav-mobile-tools">
+        <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+        <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
       </div>
-      <a class="btn btn-primary btn-small" href="#contact">Contact</a>
+    </div>
+    <!-- slide-down menu panel (burger-controlled) -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Mobile navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="mm-contact">Contact</a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="vi">VI</button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="about">
-      <div class="wrap hero-grid">
-        <div class="hero-text">
-          <h1>Denis Pham</h1>
-          <p class="role">Operations Excellence &amp; Performance Management</p>
-          <p class="tagline">I run the SOPs, daily store tasks and KPI scoring for 300+ stores in Hasaki's Cosmetics division.</p>
-          <p class="facts">Ho Chi Minh City. 10+ years in quality, operations and performance management.</p>
-          <dl class="results">
-            <div>
-              <dt>~30 min</dt>
-              <dd>to build the monthly report, down from 3 days</dd>
-            </div>
-            <div>
-              <dt>Daily</dt>
-              <dd>automatic KPI refresh, replacing a 5-day Excel run every month start</dd>
-            </div>
-          </dl>
-          <div class="cta">
-            <a class="btn btn-primary" href="#contact">Contact me</a>
-            <a class="btn btn-secondary cv-link" href="cv.pdf" target="_blank">Download CV</a>
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Open to new opportunities</span>
+      <h1>Denis Pham</h1>
+      <p class="role">Operations Excellence &amp; Performance Management</p>
+
+      <!-- Thesis line FIRST (serif display), then the numbers that prove it -->
+      <p class="tagline">
+        I design how <strong>300+ stores</strong> run — then build the systems
+        that measure it. <strong>SOP → daily tasks → KPI scoring</strong>:
+        one loop, one owner.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-value">300<span class="unit">+</span></div>
+          <div class="stat-label">Retail stores tracked</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value"><s class="was">5 days</s><span class="unit">daily</span></div>
+          <div class="stat-label">KPI refresh — monthly Excel batch → daily</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value"><s class="was">3 days</s>30<span class="unit"> min</span></div>
+          <div class="stat-label">Monthly report prep time</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">5<span class="unit">+</span></div>
+          <div class="stat-label">Internal tools shipped</div>
+        </div>
+      </div>
+
+      <!-- Primary CTA points at the PROOF (featured system), not the inbox.
+           The CV link stays: cv.pdf + cv-vi.pdf are real, language-matched exports. -->
+      <div class="cta">
+        <a class="btn btn-primary" href="#featured-project">See the KPI system →</a>
+        <a class="btn btn-secondary" href="#contact">Get in touch</a>
+        <a class="btn btn-link cv-link" href="cv.pdf" target="_blank">Download CV (PDF)</a>
+      </div>
+      <div class="hero-meta">
+        <span class="meta-item">📍 <strong>Ho Chi Minh City</strong></span>
+        <span class="meta-item">🏢 <strong>Hasaki Vietnam</strong></span>
+        <span class="meta-item">⏱ <strong>10+ years</strong> in quality, operations &amp; performance</span>
+      </div>
+
+      <!-- Tech stack chips -->
+      <div class="hero-tech">
+        <span class="label">Daily tech stack</span>
+        <div class="tech-chips">
+          <span class="tech-chip">Excel</span>
+          <span class="tech-chip">SQL</span>
+          <span class="tech-chip">Python</span>
+          <span class="tech-chip">pandas</span>
+          <span class="tech-chip">Claude Code</span>
+          <span class="tech-chip">JavaScript</span>
+          <span class="tech-chip">FastAPI</span>
+          <span class="tech-chip">Git</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CREDIBILITY STRIP — employers at a glance ===== -->
+  <div class="cred" aria-label="Employers">
+    <div class="wrap cred-inner">
+      <span class="cred-label">Operations &amp; performance across</span>
+      <ul class="cred-list" id="cred-list"></ul>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="wrap">
+      <p class="section-kicker">About</p>
+      <h2>I turn operating data into decisions teams can act on.</h2>
+      <p class="section-lede">
+        10+ years in quality, operations, and performance management — turning
+        messy field execution into clear metrics and practical decisions.
+      </p>
+      <div class="about-grid">
+        <!-- The loop card — Denis's job as a diagram, the section's focal point -->
+        <div class="loop-card">
+          <span class="loop-label">The loop I own</span>
+          <div class="loop-step">
+            <span class="loop-num">1</span>
+            <div class="loop-body"><strong>Manage the SOPs</strong><small>the standards stores run on</small></div>
           </div>
-        </div>
-        <div class="loop" id="loop" data-step="kpi"></div>
-      </div>
-    </section>
-
-    <section class="wrap" id="featured-project">
-      <h2>Systems at Hasaki</h2>
-      <p class="lede">5+ internal tools. The pictures below are redrawn with sample data, not company figures.</p>
-      <div class="systems" id="systems"></div>
-      <div class="rows" id="tools"></div>
-    </section>
-
-    <section class="wrap" id="experience">
-      <h2>Experience</h2>
-      <div id="timeline"></div>
-    </section>
-
-    <section class="wrap" id="projects">
-      <h2>Try them yourself</h2>
-      <p class="lede">Two apps I built outside work, open in your browser. Both are in Vietnamese.</p>
-      <div class="demos" id="demos"></div>
-      <p class="neo" id="neo"></p>
-    </section>
-
-    <section class="wrap know">
-      <div id="skills">
-        <h2>Skills</h2>
-        <dl class="facts-list" id="skills-list"></dl>
-      </div>
-      <div id="education">
-        <h2>Education</h2>
-        <dl class="facts-list" id="education-list"></dl>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <div>
-          <h2>Open to new opportunities</h2>
-          <p class="contact-body">Hiring for operations or performance management? Write to me. I usually reply within a day.</p>
-        </div>
-        <div>
-          <a class="email" href="mailto:manhduc1703@gmail.com?subject=Job%20opportunity%2C%20from%20your%20portfolio">manhduc1703@gmail.com</a>
-          <div class="cta">
-            <a class="btn btn-onteal" href="https://www.linkedin.com/in/ph%E1%BA%A1m-m%E1%BA%A1nh-%C4%91%E1%BB%A9c-92237816a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn btn-onteal" href="https://github.com/Denis-Pham" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn btn-onteal cv-link" href="cv.pdf" target="_blank">Download CV</a>
+          <div class="loop-link"></div>
+          <div class="loop-step">
+            <span class="loop-num">2</span>
+            <div class="loop-body"><strong>Translate into tasks</strong><small>daily work, assigned &amp; tracked</small></div>
           </div>
+          <div class="loop-link"></div>
+          <div class="loop-step">
+            <span class="loop-num">3</span>
+            <div class="loop-body"><strong>Score the KPI</strong><small>daily, across 300+ stores</small></div>
+          </div>
+          <div class="loop-return">↻ KPI results improve the next SOP</div>
+        </div>
+        <div class="about-text">
+          <p>
+            I run the performance system for Hasaki Vietnam's Cosmetics division,
+            end to end: I <span class="hl">manage the SOP system</span> that defines
+            how stores operate, turn it into daily task workflows, then measure the
+            results with the <span class="hl">KPI framework I designed</span> —
+            the same numbers that drive monthly performance reviews. One owner for
+            the whole loop keeps the standards, the tasks, and the scores aligned.
+          </p>
+          <p>
+            That system thinking comes from <span class="hl">six years of QA/QC</span>
+            across manufacturing, retail and education, then project management at
+            a game studio before moving into retail performance. My toolbox: advanced
+            Excel, Python pandas, and <span class="hl">Claude Code</span> for building
+            practical internal tools quickly.
+          </p>
         </div>
       </div>
-    </section>
-  </main>
+      <!-- Working principles + who this profile fits — rendered by script.js -->
+      <div class="about-extra">
+        <div>
+          <h3 class="sub-h" id="principles-title">How I work</h3>
+          <div class="principles-grid" id="principles-grid"></div>
+        </div>
+        <aside class="goodfit">
+          <h3 class="sub-h" id="goodfit-title">A good fit for</h3>
+          <ul class="goodfit-list" id="goodfit-list"></ul>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-  <footer class="wrap site">© <span id="year"></span> <span class="footer-name">Denis Pham</span></footer>
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" style="background: var(--surface-glass);">
+    <div class="wrap">
+      <p class="section-kicker">Skills</p>
+      <h2>What I bring</h2>
+      <p class="section-lede">Tools and techniques I use day-to-day, organized by area.</p>
+      <div class="skills-grid" id="skills-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience">
+    <div class="wrap">
+      <p class="section-kicker">Experience</p>
+      <h2>Where I've worked</h2>
+      <p class="section-lede">A decade across quality systems, project management and retail operations — now running the performance system for Hasaki's Cosmetics division.</p>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED PROJECT ===== -->
+  <section class="featured-project" id="featured-project">
+    <div class="wrap">
+      <p class="section-kicker">Featured Project</p>
+      <h2>The work I'm proudest of right now</h2>
+      <div class="featured-project-card" id="featured-project-card"></div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects">
+    <div class="wrap">
+      <p class="section-kicker">Projects</p>
+      <h2>Selected work</h2>
+      <p class="section-lede">Internal tools, dashboards, and side projects.</p>
+      <div class="projects-grid" id="projects-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section id="education" style="background: var(--surface-glass);">
+    <div class="wrap">
+      <p class="section-kicker">Education</p>
+      <h2>Background</h2>
+      <div class="education-list" id="education-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-avail"><span class="avail-badge">Available for new projects</span></div>
+      <p class="section-kicker">Contact</p>
+      <h2>Let's talk.</h2>
+      <p class="contact-body">Reach out about turning operations into metrics, building an internal tool, or a performance/KPI system that has to hold up in real reviews.</p>
+      <ul class="contact-reasons" id="contact-reasons"></ul>
+      <div class="contact-buttons">
+        <a class="btn btn-primary" href="mailto:manhduc1703@gmail.com?subject=Project%20inquiry%20%E2%80%94%20from%20your%20portfolio">Discuss a project →</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/ph%E1%BA%A1m-m%E1%BA%A1nh-%C4%91%E1%BB%A9c-92237816a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn btn-secondary" href="https://github.com/Denis-Pham" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="contact-next">I read every message myself and usually reply within a day.</p>
+      <p class="email-plain">Or write to me directly at <a href="mailto:manhduc1703@gmail.com">manhduc1703@gmail.com</a></p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site">
+    <div class="wrap">
+      © <span id="year"></span> <span class="footer-name">Denis Pham</span> ·
+      <a href="#about">About</a> ·
+      <a href="#contact">Contact</a> ·
+      <a class="cv-link" href="cv.pdf" target="_blank">CV (PDF)</a>
+    </div>
+  </footer>
+
+  <!-- ?v= busts browser caches when these files change — bump on each deploy touching JS -->
+  <script src="script.js?v=20261229"></script>
+  <!-- 3D KPI Skyline hero — Three.js via CDN import map, no build step.
+       Loads lazily after first paint; skipped on mobile / no-WebGL. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="bg-3d.js?v=20260703"></script>
+  <!-- Scroll choreography — GSAP + ScrollTrigger via CDN, graceful no-op if blocked -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="scroll-fx.js?v=20260703"></script>
 </body>
 </html>

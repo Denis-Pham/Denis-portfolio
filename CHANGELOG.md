@@ -59,6 +59,15 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-27] — Quay lại giao diện trước đợt làm lại
+**Agent/Người thực hiện:** Claude Code (Denis: "bản mới còn nhìn chán hơn bản cũ nữa", "quay lại bản cũ đi")
+**Files thay đổi:** index.html, case-study.html, case-study.js, script.js, style.css, bg-3d.js, scroll-fx.js, favicon.svg, og-image*, tài liệu: lấy lại từ `d6edc4f`; bỏ cv.html, figures.js; rebuild-cv.bat (thêm cảnh báo); bump script.js, case-study.js ?v=20261229
+**Nội dung:**
+- Giao diện trang chủ và case study về đúng bản `d6edc4f`.
+- Giữ các câu đã sửa sau đó: hai chỗ «một người phụ trách chuẩn, việc và điểm», «hành chính», «dữ liệu mẫu», «day of the week».
+- Giữ `cv.pdf`, `cv-vi.pdf` bản 2 trang.
+**Lý do / ghi chú:** Bản làm lại và nguồn in CV 2 trang (`cv.html`, cần `script.js` và `style.css` đi cùng) nằm ở commit `0a64128`. `rebuild-cv.bat` in theo trang chủ nên sẽ ghi đè CV 2 trang.
+
 ## [2026-12-27] — Hạ giọng mục «Một người phụ trách» ở case KPI
 **Agent/Người thực hiện:** Claude Code (Denis: "Hạ luôn rồi đẩy")
 **Files thay đổi:** case-study.js, case-study.html (bump case-study.js ?v=20261228e)

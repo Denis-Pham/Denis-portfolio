@@ -1,29 +1,37 @@
-# Denis Pham — Portfolio
+# Personal Portfolio — Template
 
-A light, bilingual (EN/VI) portfolio and CV site.
+A beginner-friendly **light professional** portfolio / CV site.
 Pure HTML + CSS + JavaScript — no frameworks, no build tools.
 
 ## Sections
 
-Hero (with the SOP → daily tasks → KPI diagram) → Systems at Hasaki → Experience → Try them yourself → Skills and education → Contact
+Hero → About → Skills → Experience timeline → Featured project → Projects grid → Education → Contact
 
 ## Files
 
 | File | What it does |
 |---|---|
-| `index.html` | Home page structure and the English interface text |
-| `script.js` | **All content lives here**: data arrays, Vietnamese interface text, render functions |
-| `figures.js` | Drawn illustrations with sample data, shared by the home page and case studies |
-| `style.css` | The one stylesheet for every page; colours are variables at the top |
-| `case-study.html` / `case-study.js` | Case studies, one entry per `?id=` |
-| `cv.html` | Two-page CV built from `script.js`; printed to `cv.pdf` and `cv-vi.pdf` |
-| `demo/` | Two static demos with made-up data |
-| `og-image-src.html` | Source of the social-share image |
+| `index.html` | Page structure + inline styles |
+| `style.css` | Extra styles (animations, print stylesheet for PDF export) |
+| `script.js` | **All your content lives here** — 4 data arrays + render functions |
 | `README.md` | This file |
 
-## How to edit
+## How to customize
 
-See `EDIT-CONTENT.md` (Vietnamese). In short: change text in `script.js`, refresh, then print the CV again.
+**The vast majority of edits happen in `script.js`** — the page is data-driven.
+
+1. **Replace `Alex Tran`** in `index.html` with your name (4 places: `<title>`, logo, hero h1, footer).
+2. **Update the role** in hero section (`.role` paragraph).
+3. **Write your tagline** (`.tagline` paragraph).
+4. **Update hero-meta** chips (location, current company, years experience).
+5. **Open `script.js`** and replace:
+   - `skills` array — your skill categories + items
+   - `experience` array — your job history (newest first)
+   - `projects` array — your portfolio projects (first item = featured)
+   - `education` array — your schools/certs
+6. **Update contact links** in `index.html`: `mailto:` email, LinkedIn URL, GitHub URL.
+7. (Optional) Add a `your-cv.pdf` file next to `index.html` and update the Download CV button href.
+8. (Optional) Add project screenshots in a `/projects/` folder and reference them in `projects[].image`.
 
 ## How to run locally
 
@@ -47,14 +55,35 @@ git push -u origin main
 Then on github.com: **Settings → Pages → Source: Deploy from a branch → main → / (root) → Save.**
 Live at `https://<your-username>.github.io/<repo-name>/` in ~1 minute.
 
-## Print the CV
+## Bonus — print to PDF as your CV
 
-Serve the folder locally, then run `rebuild-cv.bat`, or open `cv.html?lang=en` and `cv.html?lang=vi`
-in Chrome and save each as PDF with default margins and background graphics on. Each must stay two A4 pages.
+This template includes a **print stylesheet** that strips the nav + contact section
+and turns the page into a clean printable CV.
 
-## Colours
+1. Open the page in Chrome.
+2. `Ctrl + P` → Destination: **Save as PDF**.
+3. Margins: Default. Background graphics: ON.
+4. Save. You now have a polished CV PDF for sending to recruiters.
 
-Variables at the top of `style.css`. Each colour has a meaning, so keep them in their roles:
-teal is the SOP (and the main button), blue is daily work (and links), amber is the KPI score.
+## Recolor the whole site
+
+All colors are CSS variables at the top of `index.html`'s `<style>` block:
+
+```css
+:root {
+  --accent: #2563eb;           /* primary brand color */
+  --bg: #fafaf9;                /* page background */
+  ...
+}
+```
+
+Try these accent swaps:
+- `#2563eb` — blue (default — corporate, tech)
+- `#0d9488` — teal (modern, calm)
+- `#c2410c` — terracotta (warm, distinctive)
+- `#7c3aed` — purple (creative, design)
+- `#16a34a` — green (growth, success)
+
+Change one variable, the whole site reshades.
 
 > Pilot: quan ly boi Claude Code + Hermes collab tu 2026-07-10.
