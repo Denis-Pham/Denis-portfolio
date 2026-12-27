@@ -55,6 +55,13 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-27] — Sửa nút «Về portfolio» trong 2 demo: giữ đúng ngôn ngữ khách đang xem
+**Agent/Người thực hiện:** Claude Code (Denis: "Sửa rồi đẩy")
+**Files thay đổi:** demo/family-hub/index.html, demo/hub-giang-vien/index.html
+**Nội dung:**
+- Bỏ `?lang=vi` ghi cứng trong link quay về. Trước đó khách xem bản EN bị đưa về bản VI, và nút EN bấm không ăn vì `?lang=` trên địa chỉ được ưu tiên hơn lựa chọn đã lưu.
+**Lý do / ghi chú:** Giờ link quay về dùng lựa chọn đã lưu, mặc định EN. Giới hạn: mở thẳng trang bằng địa chỉ `?lang=vi` mà chưa bấm nút VI thì quay về sẽ là EN; trên site không có link nào như vậy.
+
 ## [2026-12-27] — Cập nhật mục Projects: 2 dự án Hasaki mới, 3 dự án cá nhân, 2 demo bấm thử
 **Agent/Người thực hiện:** Claude Code (Denis duyệt plan: hồ sơ chung, giữ cách kể, cập nhật cho đúng)
 **Files thay đổi:** script.js, index.html (bump ?v=20261227), style.css, projects/ (2 SVG + 3 webp mới), demo/family-hub/ + demo/hub-giang-vien/ (mới), cv.pdf + cv-vi.pdf (in lại)
