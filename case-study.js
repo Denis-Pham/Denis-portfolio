@@ -134,8 +134,8 @@ const CASE_STUDIES = {
         { title: { en: 'Flag anomalies so reviews look at exceptions', vi: 'Cảnh báo bất thường để đánh giá tập trung vào ngoại lệ' },
           why: { en: 'The system flags anomalies and likely data errors automatically, so a reviewer looks at the handful of stores that need attention instead of scanning all 300+.', vi: 'Hệ thống tự cảnh báo bất thường và lỗi dữ liệu, nên người đánh giá chỉ nhìn vào số ít cửa hàng cần chú ý thay vì rà hết 300+.' },
           tradeoff: null },
-        { title: { en: 'One owner for standard, task, and score', vi: 'Một người làm chủ chuẩn, việc và điểm' },
-          why: { en: "Because I own the SOPs, the task workflows, and the KPI framework together, they stay aligned — a change in the standard flows through to what's measured, with no translation gap between teams.", vi: 'Vì tôi làm chủ đồng thời SOP, workflow công việc và khung KPI, chúng luôn nhất quán — một thay đổi trong chuẩn chảy thẳng tới thứ được đo, không có khoảng lệch dịch nghĩa giữa các đội.' },
+        { title: { en: 'One owner for standard, task, and score', vi: 'Một người phụ trách chuẩn, việc và điểm' },
+          why: { en: "Because I look after the SOPs, the task workflows, and the KPI framework together, when a standard changes, the tasks and the scoring are updated along with it, so less gets lost between teams.", vi: 'Vì tôi phụ trách cả SOP, luồng công việc và khung KPI, khi chuẩn thay đổi thì việc và cách chấm điểm được sửa theo cùng lúc, đỡ lệch giữa các đội.' },
           tradeoff: null }
       ]
     },

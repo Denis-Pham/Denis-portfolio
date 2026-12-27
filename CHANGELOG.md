@@ -59,6 +59,12 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-27] — Hạ giọng mục «Một người phụ trách» ở case KPI
+**Agent/Người thực hiện:** Claude Code (Denis: "Hạ luôn rồi đẩy")
+**Files thay đổi:** case-study.js, case-study.html (bump case-study.js ?v=20261228e)
+**Nội dung:**
+- Mục quyết định cuối cùng bỏ các chữ tuyệt đối («luôn nhất quán», «không có khoảng lệch») cho cùng giọng với câu trích ở mục Nhìn lại; tiêu đề bản Việt «làm chủ» → «phụ trách».
+
 ## [2026-12-27] — Hạ giọng câu trích ở case KPI
 **Agent/Người thực hiện:** Claude Code (Denis: "Hạ giọng câu «một người làm chủ» rồi đẩy")
 **Files thay đổi:** case-study.js, case-study.html (bump case-study.js ?v=20261228d)
