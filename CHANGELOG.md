@@ -55,6 +55,13 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-27] — Trang case study cũng nhớ ngôn ngữ từ `?lang=`
+**Agent/Người thực hiện:** Claude Code (Denis: "Sửa luôn trang case study rồi đẩy")
+**Files thay đổi:** case-study.js, case-study.html (bump ?v=20261227)
+**Nội dung:**
+- Mở thẳng `case-study.html?id=…&lang=vi|en` thì lưu lựa chọn đó: về trang chính hay sang case study kế vẫn đúng ngôn ngữ.
+- Bấm EN/VI thì bỏ `lang` khỏi địa chỉ (giữ `id`), nên tải lại trang không bị trả về ngôn ngữ cũ.
+
 ## [2026-12-27] — Link có đuôi `?lang=` được nhớ như khi bấm nút ngôn ngữ
 **Agent/Người thực hiện:** Claude Code (Denis: "Sửa luôn trường hợp ?lang=vi rồi đẩy")
 **Files thay đổi:** script.js, index.html (bump ?v=20261227b)

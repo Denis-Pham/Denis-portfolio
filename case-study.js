@@ -12,6 +12,8 @@ const urlLang = new URLSearchParams(location.search).get('lang');
 let LANG = (urlLang === 'en' || urlLang === 'vi')
   ? urlLang
   : (localStorage.getItem('lang') === 'vi' ? 'vi' : 'en');
+// Remember a ?lang= link like a button click, so going back to the portfolio keeps it.
+if (urlLang === LANG) localStorage.setItem('lang', LANG);
 const t = v => (v && typeof v === 'object' && !Array.isArray(v) && ('en' in v || 'vi' in v)) ? v[LANG] : v;
 
 const CASE_STUDIES = {
@@ -584,6 +586,10 @@ document.querySelectorAll('.lang-toggle button').forEach(btn => {
     if (btn.dataset.lang === LANG) return;
     LANG = btn.dataset.lang;
     localStorage.setItem('lang', LANG);
+    // Drop ?lang= so a page refresh does not undo the choice just made.
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
     syncLangButtons();
     render();
   });
