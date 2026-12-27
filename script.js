@@ -270,7 +270,7 @@ const UI_I18N = [
   { sel: '.links a[href="#projects"]', vi: 'Bấm thử' },
   { sel: '.links a[href="#skills"]', vi: 'Kỹ năng' },
   { sel: 'a.btn[href="#contact"]', vi: 'Liên hệ' },
-  { sel: '.hero .tagline', vi: 'Tôi phụ trách SOP, việc hằng ngày và khung chấm điểm KPI cho 300+ cửa hàng khối Cosmetics tại Hasaki.' },
+  { sel: '.hero .tagline', vi: 'Tôi phụ trách SOP, luồng công việc hằng ngày của cửa hàng và khung chấm điểm KPI cho 300+ cửa hàng khối Cosmetics tại Hasaki.' },
   { sel: '.hero .facts', vi: 'TP. Hồ Chí Minh. 10+ năm trong chất lượng, vận hành và quản lý hiệu suất.' },
   { sel: '.results div:nth-child(1) dt', vi: '~30 phút' },
   { sel: '.results div:nth-child(1) dd', vi: 'để làm báo cáo tháng, trước đây mất 3 ngày' },

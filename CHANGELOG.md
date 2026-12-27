@@ -59,6 +59,12 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-27] — Câu giới thiệu tiếng Việt rõ hơn
+**Agent/Người thực hiện:** Claude Code (Denis: "Sửa câu đó rồi đẩy")
+**Files thay đổi:** script.js, cv.html, cv-vi.pdf (in lại), index.html (bump script.js ?v=20261228b)
+**Nội dung:**
+- «việc hằng ngày» → «luồng công việc hằng ngày của cửa hàng» ở đầu trang chủ và đầu CV, cho khớp bản tiếng Anh («daily store tasks»).
+
 ## [2026-12-27] — Trang hiện chữ ngay, không giật lúc mở
 **Agent/Người thực hiện:** Claude Code
 **Files thay đổi:** index.html, case-study.html, cv.html, style.css (bump style.css ?v=20261228b)
