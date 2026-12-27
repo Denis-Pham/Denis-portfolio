@@ -20,8 +20,12 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261228">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- ?v= busts browser caches: bump it whenever a .js or .css file changes -->
+  <link rel="stylesheet" href="style.css?v=20261228b">
+  <!-- script.js fills in the page, so hold the first paint until it has run -->
+  <script defer blocking="render" src="figures.js?v=20261228"></script>
+  <script defer blocking="render" src="script.js?v=20261228"></script>
 </head>
 <body>
 
@@ -119,9 +123,5 @@
   </main>
 
   <footer class="wrap site">© <span id="year"></span> <span class="footer-name">Denis Pham</span></footer>
-
-  <!-- ?v= busts browser caches: bump it whenever a .js or .css file changes -->
-  <script src="figures.js?v=20261228"></script>
-  <script src="script.js?v=20261228"></script>
 </body>
 </html>

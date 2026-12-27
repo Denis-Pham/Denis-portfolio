@@ -59,6 +59,14 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-27] — Trang hiện chữ ngay, không giật lúc mở
+**Agent/Người thực hiện:** Claude Code
+**Files thay đổi:** index.html, case-study.html, cv.html, style.css (bump style.css ?v=20261228b)
+**Nội dung:**
+- Phông Google tải song song thay vì chặn trang: phông về chậm thì chữ vẫn hiện ngay bằng phông của máy.
+- Trang chủ chờ `script.js` chạy xong mới vẽ lần đầu (`defer blocking="render"`), và khung sơ đồ có sẵn chiều cao, nên bố cục không nhảy khi mở.
+**Lý do / ghi chú:** `cv.html` cố ý vẫn chờ phông, để bản in PDF luôn đúng chữ.
+
 ## [2026-12-27] — Làm lại giao diện: ít chữ hơn, nhìn một màn là hiểu
 **Agent/Người thực hiện:** Claude Code (Denis: "trang vẫn còn nhiều chữ quá", duyệt plan tân trang)
 **Files thay đổi:** index.html, script.js, style.css, case-study.html, case-study.js, favicon.svg, og-image-src.html, og-image.png, cv.pdf, cv-vi.pdf, rebuild-cv.bat, tài liệu; mới: figures.js, cv.html; bỏ: bg-3d.js, scroll-fx.js

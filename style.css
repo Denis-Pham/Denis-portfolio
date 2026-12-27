@@ -73,6 +73,7 @@ section[id], div[id] { scroll-margin-top: 80px; }
 
 /* ---------- hero diagram ---------- */
 .loop { --tone: var(--kpi-wash); padding: 28px; border-radius: 28px; background: var(--tone); transition: background-color 400ms ease; }
+@media (min-width: 1001px) { .loop { min-height: 484px; } } /* script.js fills the panel after first paint: hold its place */
 .loop[data-step="sop"] { --tone: var(--sop-wash); }
 .loop[data-step="day"] { --tone: var(--day-wash); }
 .loop-steps { display: grid; grid-template-columns: 1fr 1.35fr 1fr; }
