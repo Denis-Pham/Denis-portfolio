@@ -26,6 +26,7 @@ const CASE_STUDIES = {
       vi: 'Biến thực thi vận hành nhiều biến động của 300+ cửa hàng thành một vòng lặp hiệu suất cập nhật mỗi ngày — đủ tin để đội cửa hàng chấp nhận và quản lý dựa vào để quyết định.'
     },
     art: 'kpi',
+    caption: { en: 'Interactive dashboard: 50+ KPIs across 100+ data fields.', vi: 'Dashboard tương tác: 50+ KPI trên 100+ trường dữ liệu.' },
 
     meta: [
       { label: { en: 'Role', vi: 'Vai trò' },
@@ -150,8 +151,6 @@ const CASE_STUDIES = {
         vi: ['Excel vận hành thô', 'Tính toán tự động (50+ KPI)', 'Ghi nhận tự động', 'Dashboard tương tác + cảnh báo']
       },
       figures: [
-        { art: 'kpi',
-          caption: { en: 'The interactive monthly dashboard — 50+ KPIs across 100+ data fields.', vi: 'Dashboard tương tác hằng tháng — 50+ KPI trên 100+ trường dữ liệu.' } },
         { art: 'sales',
           caption: { en: 'Cross-analysis: stores with low sales but high KPI — a flag for review.', vi: 'Phân tích chéo: cửa hàng doanh số thấp nhưng KPI cao — một cờ để đánh giá.' } }
       ]
@@ -180,7 +179,7 @@ const CASE_STUDIES = {
       title: { en: 'Reflection', vi: 'Nhìn lại' },
       quote: {
         text: { en: "If one person owns the standard, the task, and the score, they can't drift apart. That alignment — not the dashboard — is what makes the loop work.", vi: 'Nếu một người làm chủ chuẩn, việc và điểm, chúng không thể lệch khỏi nhau. Chính sự nhất quán đó — chứ không phải dashboard — làm cho vòng lặp hoạt động.' },
-        cite: { en: 'Denis Pham, on the KPI system', vi: 'Denis Pham, về hệ thống KPI' }
+        cite: { en: 'Denis Pham, on the KPI system', vi: 'Phạm Mạnh Đức, về hệ thống KPI' }
       },
       lessons: {
         en: [
@@ -303,7 +302,7 @@ const CASE_STUDIES = {
       },
       figure: {
         art: 'flows',
-        caption: { en: 'The same method covers recurring event workflows — new store opening, closure & liquidation, admin procurement, vendor evaluation.', vi: 'Cùng phương pháp này phủ các quy trình sự kiện lặp lại — khai trương, thanh lý mặt bằng, mua hàng hành chánh, đánh giá nhà cung cấp.' }
+        caption: { en: 'The same method covers recurring event workflows — new store opening, closure & liquidation, admin procurement, vendor evaluation.', vi: 'Cùng phương pháp này phủ các quy trình sự kiện lặp lại — khai trương, thanh lý mặt bằng, mua hàng hành chính, đánh giá nhà cung cấp.' }
       }
     },
 
@@ -358,7 +357,7 @@ const CASE_STUDIES = {
       title: { en: 'Reflection', vi: 'Nhìn lại' },
       quote: {
         text: { en: "A standard that doesn't become somebody's task today is just a document. The workflow system is what turns our SOPs into work — and work into numbers.", vi: 'Một tiêu chuẩn không biến thành task của ai đó trong hôm nay thì mới chỉ là một tài liệu. Hệ thống workflow là thứ biến SOP thành công việc — và công việc thành con số.' },
-        cite: { en: 'Denis Pham, on the workflow system', vi: 'Denis Pham, về hệ thống workflow' }
+        cite: { en: 'Denis Pham, on the workflow system', vi: 'Phạm Mạnh Đức, về hệ thống workflow' }
       },
       lessons: {
         en: [
@@ -386,9 +385,12 @@ const CASE_STUDIES = {
 // RENDER — small string-template helpers, then the page
 // ===========================================
 
-// fig.art names a drawing in figures.js (it carries its own alt text)
+// fig.art names a drawing in figures.js (it carries its own alt text). Every
+// drawing says it uses sample data; 'flows' only lists steps, it has no data.
+const SAMPLE = { en: 'Illustration with sample data.', vi: 'Hình minh hoạ, dữ liệu mẫu.' };
 function figureHTML(fig) {
-  return `<figure class="dp-figure">${figureArt(fig.art, LANG)}${fig.caption ? `<figcaption class="dp-figure__caption">${t(fig.caption)}</figcaption>` : ''}</figure>`;
+  const caption = [fig.art !== 'flows' && t(SAMPLE), fig.caption && t(fig.caption)].filter(Boolean).join(' ');
+  return `<figure class="dp-figure">${figureArt(fig.art, LANG)}<figcaption class="dp-figure__caption">${caption}</figcaption></figure>`;
 }
 
 function sectionHTML(num, title, inner, wide) {
@@ -410,13 +412,14 @@ function render() {
   const id = new URLSearchParams(location.search).get('id');
   const d = CASE_STUDIES[id] || CASE_STUDIES[Object.keys(CASE_STUDIES)[0]];
   document.documentElement.lang = LANG;
-  document.getElementById('cs-back-name').textContent = LANG === 'vi' ? 'Phạm Mạnh Đức' : 'Denis Pham';
+  const me = LANG === 'vi' ? 'Phạm Mạnh Đức' : 'Denis Pham';
+  document.getElementById('cs-back-name').textContent = me;
 
   if (!d) {
     root.innerHTML = `<div class="cs-empty"><p>Case study not found. <a href="index.html">← ${LANG === 'vi' ? 'Về portfolio' : 'Back to portfolio'}</a></p></div>`;
     return;
   }
-  document.title = `${t(d.title)} — ${LANG === 'vi' ? 'Case study' : 'Case study'} · Denis Pham`;
+  document.title = `${t(d.title)} — Case study · ${me}`;
 
   let n = 0;
   const next = () => ++n;
@@ -490,7 +493,11 @@ function render() {
         <p class="cs-subtitle">${t(d.subtitle)}</p>
       </div>
       <div class="cs-col cs-col--wide">
-        ${figureHTML({ art: d.art })}
+        ${parasHTML(d.outcome.body)}
+        <div class="cs-beforeafters">${basHTML}</div>
+      </div>
+      <div class="cs-col cs-col--wide">
+        ${figureHTML({ art: d.art, caption: d.caption })}
         <div class="cs-meta">${metaHTML}</div>
       </div>
     </section>
@@ -517,11 +524,7 @@ function render() {
       <div class="cs-col-inner">${parasHTML(d.process.body)}${pipelineHTML}</div>
       <div class="cs-figs">${d.process.figures.map(f => figureHTML(f)).join('')}</div>
     `, true)}
-    ${sectionHTML(next(), t(d.outcome.title), `
-      <div class="cs-col-inner">${parasHTML(d.outcome.body)}</div>
-      <div class="cs-beforeafters">${basHTML}</div>
-      <div class="cs-metrics">${metricsHTML}</div>
-    `, true)}
+    ${sectionHTML(next(), t(d.outcome.title), metricsHTML, true)}
     ${sectionHTML(next(), t(d.reflection.title), `
       <blockquote class="dp-quote">
         <p class="dp-quote__text">${t(d.reflection.quote.text)}</p>

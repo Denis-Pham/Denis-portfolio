@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <!-- Colours, font, buttons, top bar and drawn figures come from style.css.
        Below: only the layout of this page. -->
-  <link rel="stylesheet" href="style.css?v=20261228b">
+  <link rel="stylesheet" href="style.css?v=20261228c">
   <style>
     /* names used by case-study.js, mapped to the site's colours */
     :root {
@@ -54,7 +54,7 @@
     .cs-list li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 8px; height: 8px; border-radius: 2px; background: var(--sop); }
     .cs-list--constraints li::before { background: var(--kpi); }
 
-    .cs-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; align-items: start; }
+    .cs-figs { display: grid; gap: 24px; margin-top: 28px; }
     .dp-figure { margin: 0; }
     .dp-figure .art { padding: 28px; background: var(--wash); }
     .dp-figure .art:is(.art-kpi, .art-sales) { background: var(--kpi-wash); }
@@ -76,8 +76,7 @@
     .dp-csmeta__value { font-weight: 500; line-height: 1.45; }
     .dp-csmeta__value .pending { color: var(--ink-2); font-weight: 400; }
 
-    .cs-beforeafters { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
-    .cs-metrics { margin-top: 32px; }
+    .cs-beforeafters { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
     .dp-ba { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 6px 18px; padding: 24px; border-radius: var(--r); background: var(--wash); }
     .dp-ba__side { display: grid; gap: 4px; min-width: 0; }
     .dp-ba__tag { font-size: 15px; font-weight: 600; color: var(--ink-2); }
@@ -120,7 +119,7 @@
     .cs-empty { min-height: 60vh; display: grid; place-items: center; }
 
     @media (max-width: 780px) {
-      .cs-figs, .cs-beforeafters { grid-template-columns: 1fr; }
+      .cs-beforeafters { grid-template-columns: 1fr; }
       .cs-pipeline { grid-template-columns: 1fr 1fr; }
       .dp-csmeta { grid-template-columns: 1fr 1fr !important; }
     }
@@ -152,6 +151,6 @@
   <main id="cs-root"></main>
 
   <script src="figures.js?v=20261228"></script>
-  <script src="case-study.js?v=20261228"></script>
+  <script src="case-study.js?v=20261228c"></script>
 </body>
 </html>

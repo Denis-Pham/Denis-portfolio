@@ -59,6 +59,14 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-27] — Sửa 10 chỗ nhỏ sau vòng soát UX/UI
+**Agent/Người thực hiện:** Claude Code (Denis: "Sửa cả 10 chỗ", sau khi ChatGPT và Gemini soát bản mới)
+**Files thay đổi:** case-study.js, case-study.html, script.js, style.css, cv.pdf (in lại), index.html, cv.html, hai trang demo (bump style.css, script.js, case-study.js ?v=20261228c)
+**Nội dung:**
+- **Case study:** hình nào có dữ liệu cũng ghi «Hình minh hoạ, dữ liệu mẫu»; hai so sánh trước → sau lên ngay dưới tiêu đề, mục Kết quả giữ ba con số quy mô; bỏ biểu đồ KPI lặp ở mục Pipeline; chú thích dashboard bỏ chữ «hằng tháng» vì biểu đồ ghi «Cập nhật hằng ngày»; bản Việt ký tên «Phạm Mạnh Đức».
+- **Trang chủ:** dòng «dữ liệu mẫu» nằm trên sơ đồ đầu trang thay vì dưới; «Dữ liệu bịa» → «Dữ liệu mẫu» (cả dải đầu hai demo); «hành chánh» → «hành chính»; EN «each weekday» → «each day of the week» (có trong cv.pdf).
+- **Bố cục:** chữ «Điểm KPI» không còn sát mũi tên và tiêu đề biểu đồ không bị ép hai cột trên điện thoại; hai nút demo thẳng hàng trên máy tính bảng.
+
 ## [2026-12-27] — Câu giới thiệu tiếng Việt rõ hơn
 **Agent/Người thực hiện:** Claude Code (Denis: "Sửa câu đó rồi đẩy")
 **Files thay đổi:** script.js, cv.html, cv-vi.pdf (in lại), index.html (bump script.js ?v=20261228b)

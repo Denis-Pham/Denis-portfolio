@@ -154,9 +154,9 @@ const projects = [
   {
     size: 'tool',
     title: 'Bills Dashboard',
-    line: { en: 'Shows the busy hours of each weekday', vi: 'Cho thấy giờ đông khách của từng thứ trong tuần' },
+    line: { en: 'Shows the busy hours for each day of the week', vi: 'Cho thấy giờ đông khách của từng thứ trong tuần' },
     summary: {
-      en: 'Turns raw payment-receipt files into a heatmap of bills × hour × weekday, plus a cash-deposit calculator. FastAPI backend + static frontend.',
+      en: 'Turns raw payment-receipt files into a heatmap of bills × hour × day of the week, plus a cash-deposit calculator. FastAPI backend + static frontend.',
       vi: 'Biến file phiếu thu thô thành heatmap hóa đơn × giờ × thứ trong tuần, kèm công cụ tính tiền nộp. Backend FastAPI + frontend tĩnh.'
     }
   },
@@ -174,7 +174,7 @@ const projects = [
     title: 'Family Hub',
     line: { en: 'The app my family uses every day for money, meals, shopping and chores.',
             vi: 'App cả nhà tôi dùng hằng ngày để lo tiền, bữa ăn, đi chợ và việc nhà.' },
-    note: { en: 'Made-up data; AI replies are scripted.', vi: 'Dữ liệu bịa; câu trả lời AI theo kịch bản soạn sẵn.' },
+    note: { en: 'Sample data; AI replies are scripted.', vi: 'Dữ liệu mẫu; câu trả lời AI theo kịch bản soạn sẵn.' },
     image: 'projects/family-hub.webp', link: 'demo/family-hub/'
   },
   {
@@ -182,7 +182,7 @@ const projects = [
     title: { en: 'Teaching Planner', vi: 'Sổ tay Giảng dạy' },
     line: { en: 'A lecturer\'s classes, tasks and teaching hours, read straight from the faculty Excel timetable.',
             vi: 'Buổi dạy, việc theo lớp và số giờ dạy của một giảng viên, đọc thẳng từ file Excel của khối.' },
-    note: { en: 'Made-up data; any file you add returns the sample result.', vi: 'Dữ liệu bịa; thả tệp nào cũng ra kết quả mẫu.' },
+    note: { en: 'Sample data; any file you add returns the same result.', vi: 'Dữ liệu mẫu; thả tệp nào cũng ra cùng một kết quả.' },
     image: 'projects/hub-giang-vien.webp', link: 'demo/hub-giang-vien/'
   },
   {
@@ -202,7 +202,7 @@ const workflows = {
     { en: '**Store closure & liquidation:** inventory count, asset liquidation, handover, close-out',
       vi: '**Thanh lý mặt bằng:** kiểm kê tồn kho, thanh lý tài sản, bàn giao, chốt đóng cửa' },
     { en: '**Admin procurement:** request → approval → purchase → goods-receipt logging',
-      vi: '**Mua hàng hành chánh:** đề xuất → phê duyệt → mua → ghi nhận nhập hàng' },
+      vi: '**Mua hàng hành chính:** đề xuất → phê duyệt → mua → ghi nhận nhập hàng' },
     { en: '**Vendor evaluation:** weighted scoring of suppliers from multiple quotes (template + AI skill)',
       vi: '**Đánh giá nhà cung cấp:** chấm điểm NCC có trọng số từ nhiều báo giá (template + skill AI)' }
   ]
@@ -250,7 +250,7 @@ const education = [
 // Four made-up stores with six tasks each (1 = done). The score is simply the
 // share of tasks done, so the three steps always agree with each other.
 const loop = {
-  note: { en: 'Illustration with sample data. Press a step.', vi: 'Hình minh hoạ, dữ liệu mẫu. Bấm từng bước để xem.' },
+  note: { en: 'Illustration with sample data. Press a step.', vi: 'Hình minh hoạ, dữ liệu mẫu. Bấm từng bước.' },
   steps: [
     { key: 'sop', name: 'SOP',
       caption: { en: 'Every store works to the same six standards.', vi: 'Cửa hàng nào cũng theo cùng sáu chuẩn.' } },
@@ -307,6 +307,7 @@ if (LANG === 'vi') UI_I18N.forEach(({ sel, attr, vi }) => document.querySelector
 }));
 
 fill('loop', `
+  <p class="loop-note">${t(loop.note)}</p>
   <div class="loop-steps" role="group" aria-label="SOP, ${t(loop.steps[1].name)}, ${t(loop.steps[2].name)}">
     ${loop.steps.map(s => `<button type="button" data-step="${s.key}" aria-pressed="${s.key === 'kpi'}"><span>${t(s.name)}</span></button>`).join('')}
   </div>
@@ -320,8 +321,7 @@ fill('loop', `
       <span class="val" data-for="day">${done}/6 ${t({ en: 'done', vi: 'xong' })}</span>
       <span class="val" data-for="kpi">${score}${low ? ` <mark>${t({ en: 'Needs action', vi: 'Cần xử lý' })}</mark>` : ''}</span>
     </li>`;
-  }).join('')}</ul>
-  <p class="loop-note">${t(loop.note)}</p>`);
+  }).join('')}</ul>`);
 
 fill('systems', bySize('lead').map(p => `
   <article class="panel panel-lead kpi">
