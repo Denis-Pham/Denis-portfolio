@@ -25,8 +25,7 @@ const CASE_STUDIES = {
       en: 'Turning 300+ stores of messy field execution into a performance loop that refreshes every day — one that store teams trust and managers can act on.',
       vi: 'Biến thực thi vận hành nhiều biến động của 300+ cửa hàng thành một vòng lặp hiệu suất cập nhật mỗi ngày — đủ tin để đội cửa hàng chấp nhận và quản lý dựa vào để quyết định.'
     },
-    image: 'projects/kpi-dashboard.svg',
-    imageAlt: { en: 'The Hasaki monthly KPI dashboard', vi: 'Dashboard KPI hằng tháng của Hasaki' },
+    art: 'kpi',
 
     meta: [
       { label: { en: 'Role', vi: 'Vai trò' },
@@ -117,8 +116,7 @@ const CASE_STUDIES = {
         ]
       },
       figure: {
-        src: 'projects/task-workflow-system.svg',
-        alt: { en: 'SOP → daily tasks → KPI scoring loop', vi: 'Vòng lặp SOP → công việc hằng ngày → chấm KPI' },
+        art: 'tasks',
         caption: { en: 'The operating loop: SOP → daily tasks → KPI scoring, with results feeding the next SOP.', vi: 'Vòng lặp vận hành: SOP → công việc hằng ngày → chấm KPI, kết quả nuôi lại SOP tiếp theo.' }
       }
     },
@@ -152,9 +150,9 @@ const CASE_STUDIES = {
         vi: ['Excel vận hành thô', 'Tính toán tự động (50+ KPI)', 'Ghi nhận tự động', 'Dashboard tương tác + cảnh báo']
       },
       figures: [
-        { src: 'projects/kpi-dashboard.svg', alt: { en: 'Monthly KPI dashboard', vi: 'Dashboard KPI hằng tháng' },
+        { art: 'kpi',
           caption: { en: 'The interactive monthly dashboard — 50+ KPIs across 100+ data fields.', vi: 'Dashboard tương tác hằng tháng — 50+ KPI trên 100+ trường dữ liệu.' } },
-        { src: 'projects/sales-kpi.svg', alt: { en: 'Combined sales × KPI cross-analysis', vi: 'Phân tích chéo doanh số × KPI' },
+        { art: 'sales',
           caption: { en: 'Cross-analysis: stores with low sales but high KPI — a flag for review.', vi: 'Phân tích chéo: cửa hàng doanh số thấp nhưng KPI cao — một cờ để đánh giá.' } }
       ]
     },
@@ -213,8 +211,7 @@ const CASE_STUDIES = {
       en: 'How SOPs stop being documents: designed as flowcharts, configured as flows on the company system, and dispatched as daily tasks to store teams across 300+ stores.',
       vi: 'Để SOP không nằm trên giấy: thiết kế thành flowchart, config thành luồng chạy trên hệ thống công ty, và bắn thành task hằng ngày cho đội cửa hàng trên 300+ cửa hàng.'
     },
-    image: 'projects/task-workflow-system.svg',
-    imageAlt: { en: 'Task compliance tracking across 300+ stores', vi: 'Theo dõi tuân thủ task trên 300+ cửa hàng' },
+    art: 'tasks',
 
     meta: [
       { label: { en: 'Role', vi: 'Vai trò' },
@@ -305,8 +302,7 @@ const CASE_STUDIES = {
         ]
       },
       figure: {
-        src: 'projects/operations-workflows.svg',
-        alt: { en: 'Four standardized operations workflows', vi: 'Bốn quy trình vận hành chuẩn hóa' },
+        art: 'flows',
         caption: { en: 'The same method covers recurring event workflows — new store opening, closure & liquidation, admin procurement, vendor evaluation.', vi: 'Cùng phương pháp này phủ các quy trình sự kiện lặp lại — khai trương, thanh lý mặt bằng, mua hàng hành chánh, đánh giá nhà cung cấp.' }
       }
     },
@@ -390,26 +386,9 @@ const CASE_STUDIES = {
 // RENDER — small string-template helpers, then the page
 // ===========================================
 
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-
-function figureHTML(fig, ratio) {
-  if (!fig) return '';
-  const cap = fig.caption ? `<figcaption class="dp-figure__caption">${t(fig.caption)}</figcaption>` : '';
-  // Missing src → dashed "Image pending" empty state, never a broken img
-  if (!fig.src) {
-    const label = LANG === 'vi' ? 'Ảnh đang chờ bổ sung' : 'Image pending';
-    return `<figure class="dp-figure">
-      <div class="dp-figure__empty" style="aspect-ratio:${ratio || '16 / 10'}" role="img" aria-label="${esc(t(fig.alt) || label)}">
-        <span class="dp-figure__empty-glyph" aria-hidden="true">🖼</span>
-        <span class="dp-figure__empty-label">${label}</span>
-      </div>${cap}
-    </figure>`;
-  }
-  return `<figure class="dp-figure">
-    <div class="dp-figure__frame" style="aspect-ratio:${ratio || '16 / 10'}">
-      <img src="${fig.src}" alt="${esc(t(fig.alt) || '')}" loading="lazy">
-    </div>${cap}
-  </figure>`;
+// fig.art names a drawing in figures.js (it carries its own alt text)
+function figureHTML(fig) {
+  return `<figure class="dp-figure">${figureArt(fig.art, LANG)}${fig.caption ? `<figcaption class="dp-figure__caption">${t(fig.caption)}</figcaption>` : ''}</figure>`;
 }
 
 function sectionHTML(num, title, inner, wide) {
@@ -479,7 +458,7 @@ function render() {
   // outcome metrics reuse the meta grid look (3 hairline cells, toned values)
   const metricsHTML = `<dl class="dp-csmeta" style="grid-template-columns:repeat(3, minmax(0,1fr))">
     ${d.outcome.metrics.map(m => `<div class="dp-csmeta__cell">
-      <dd class="dp-csmeta__value" style="font-family:var(--font-display);font-size:clamp(26px,3vw,36px);font-weight:600;color:var(--${m.tone || 'accent'});text-shadow:var(--num-glow)">${t(m.value)}</dd>
+      <dd class="dp-csmeta__value" style="font-family:var(--font-display);font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-0.03em;color:var(--${m.tone || 'accent'})">${t(m.value)}</dd>
       <dt class="dp-csmeta__label" style="margin:6px 0 0">${t(m.label)}</dt>
     </div>`).join('')}
   </dl>`;
@@ -511,7 +490,7 @@ function render() {
         <p class="cs-subtitle">${t(d.subtitle)}</p>
       </div>
       <div class="cs-col cs-col--wide">
-        ${figureHTML({ src: d.image, alt: d.imageAlt }, '16 / 8')}
+        ${figureHTML({ art: d.art })}
         <div class="cs-meta">${metaHTML}</div>
       </div>
     </section>
@@ -531,7 +510,7 @@ function render() {
     `)}
     ${sectionHTML(next(), t(d.approach.title), `
       <div class="cs-col-inner">${parasHTML(d.approach.body)}</div>
-      ${d.approach.figure ? `<div style="margin-top:26px">${figureHTML(d.approach.figure, '16 / 8')}</div>` : ''}
+      ${d.approach.figure ? `<div style="margin-top:26px">${figureHTML(d.approach.figure)}</div>` : ''}
     `, true)}
     ${sectionHTML(next(), t(d.decisions.title), `<div class="cs-decisions">${decisionsHTML}</div>`)}
     ${sectionHTML(next(), t(d.process.title), `
@@ -566,7 +545,7 @@ function render() {
             <a href="mailto:manhduc1703@gmail.com">manhduc1703@gmail.com</a>
           </p>
           <div class="cs-contact-btns">
-            <a class="btn btn-primary" href="mailto:manhduc1703@gmail.com?subject=Project%20inquiry%20%E2%80%94%20from%20your%20portfolio">${LANG === 'vi' ? 'Trao đổi về một dự án →' : 'Discuss a project →'}</a>
+            <a class="btn btn-primary" href="mailto:manhduc1703@gmail.com?subject=Job%20opportunity%2C%20from%20your%20portfolio">${LANG === 'vi' ? 'Liên hệ' : 'Contact me'}</a>
             <a class="btn btn-secondary" href="index.html">${LANG === 'vi' ? 'Xem toàn bộ portfolio' : 'See the full portfolio'}</a>
           </div>
         </div>
@@ -579,7 +558,7 @@ function render() {
 // Language: re-render in place + persist (shared 'lang' key with index.html)
 function syncLangButtons() {
   document.querySelectorAll('.lang-toggle button').forEach(btn =>
-    btn.classList.toggle('active', btn.dataset.lang === LANG));
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === LANG)));
 }
 document.querySelectorAll('.lang-toggle button').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -594,24 +573,6 @@ document.querySelectorAll('.lang-toggle button').forEach(btn => {
     render();
   });
 });
-
-// Theme: same flip as index.html (pre-paint script in <head> applied the saved theme)
-const themeToggle = document.querySelector('.theme-toggle');
-if (themeToggle) {
-  const syncIcon = () => {
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    themeToggle.textContent = dark ? '☀️' : '🌙';
-    themeToggle.setAttribute('aria-pressed', String(dark));
-  };
-  syncIcon();
-  themeToggle.addEventListener('click', () => {
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (dark) document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', 'dark');
-    localStorage.setItem('theme', dark ? 'light' : 'dark');
-    syncIcon();
-  });
-}
 
 syncLangButtons();
 render();

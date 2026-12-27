@@ -8,25 +8,29 @@
 
 Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analyst / Performance Specialist tại Hasaki Vietnam — để giới thiệu kỹ năng phân tích dữ liệu, dashboard và các tool nội bộ đã build. Deploy lên GitHub Pages.
 
-## 🗂 Kết cấu project (cập nhật 2026-06-10)
+## 🗂 Kết cấu project (cập nhật 2026-12-27)
 
 | File | Vai trò |
 |---|---|
-| `index.html` | Khung trang + toàn bộ style chính (inline `<style>`, CSS variables ở `:root`). Các section: Hero → About → Skills → Experience → Featured Project → Projects → Education → Contact |
-| `script.js` | **Toàn bộ nội dung nằm ở đây** — 4 data arrays (`skills`, `experience`, `projects`, `education`) + render functions. Sửa nội dung = sửa array, không cần đụng HTML |
-| `style.css` | Style phụ: animations + print stylesheet (xuất PDF làm CV) |
-| `README.md` | Hướng dẫn template gốc (customize, chạy local, deploy GitHub Pages) |
+| `index.html` | Khung trang chủ + chữ giao diện bản EN. Thứ tự: Hero (sơ đồ SOP → việc → KPI) → Hệ thống ở Hasaki → Kinh nghiệm → Bấm thử → Kỹ năng, học vấn → Liên hệ |
+| `script.js` | **Toàn bộ nội dung nằm ở đây**: `projects`, `experience`, `workflows`, `skills`, `education`, `loop`, `UI_I18N` (chữ giao diện bản VI) + render functions. Sửa nội dung = sửa array |
+| `figures.js` | Hình vẽ minh hoạ (dữ liệu mẫu), dùng chung cho trang chủ và case study |
+| `style.css` | **Một file style cho mọi trang**, biến màu ở đầu file |
+| `case-study.html` + `case-study.js` | Case study theo `?id=` |
+| `cv.html` | Trang CV 2 trang A4, lấy chữ từ `script.js`; in ra `cv.pdf`, `cv-vi.pdf` |
+| `demo/` | Hai demo tĩnh, dữ liệu bịa |
+| `README.md`, `EDIT-CONTENT.md`, `DESIGN-SYSTEM-PROMPT.md` | Tổng quan · cách tự sửa chữ · hệ thiết kế |
 | `CHANGELOG.md` | File này — lịch sử update + quy ước làm việc |
 
 **Stack:** HTML + CSS + JavaScript thuần, không framework, không build tool. Chạy local: `python3 -m http.server 5173`.
 
 ## 📋 Quy ước cho AI agents
 
-0. **Đọc `DESIGN.md` (Notion design analysis) trước khi viết bất kỳ UI nào.** Áp dụng có chọn lọc: canvas giấy ấm + card trắng, CTA pill, shadow nhiều lớp mờ, hairline border, màu accent phụ (violet/teal/amber) chỉ dùng TRANG TRÍ. **Ngoại lệ của project này:** heading dùng serif Crimson Pro (chữ ký riêng, không đổi sang Inter), accent chính giữ #2563eb + gradient xanh→tím cho CTA.
+0. **Đọc `DESIGN-SYSTEM-PROMPT.md` trước khi viết bất kỳ UI nào.** Nền trắng, một phông Be Vietnam Pro, màu có nghĩa (xanh lá = SOP, xanh dương = việc hằng ngày, vàng cam = KPI), không gradient, không nền tối. (`DESIGN.md` là bài phân tích Notion của bản trước 27/12/2026, chỉ còn để tham khảo.)
 1. **Đọc `CHANGELOG.md` này trước** khi thay đổi bất cứ thứ gì.
 2. Sau mỗi thay đổi, **thêm 1 entry mới lên ĐẦU mục "Lịch sử update"** theo format mẫu bên dưới.
 3. Nội dung (text, dự án, kinh nghiệm) sửa trong `script.js` — **không hard-code nội dung vào HTML**.
-4. Màu sắc / theme sửa qua CSS variables ở `:root` trong `index.html` — không hard-code màu rải rác.
+4. Màu sắc sửa qua CSS variables ở `:root` trong `style.css`, không hard-code màu rải rác.
 5. Không thêm framework / build tool — giữ project deploy thẳng lên GitHub Pages được.
 6. Không xóa các tag `[TODO]` khi chưa có thông tin thật từ Denis — đó là chỗ chờ anh ấy điền.
 
@@ -54,6 +58,18 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 ---
 
 # 📅 Lịch sử update
+
+## [2026-12-27] — Làm lại giao diện: ít chữ hơn, nhìn một màn là hiểu
+**Agent/Người thực hiện:** Claude Code (Denis: "trang vẫn còn nhiều chữ quá", duyệt plan tân trang)
+**Files thay đổi:** index.html, script.js, style.css, case-study.html, case-study.js, favicon.svg, og-image-src.html, og-image.png, cv.pdf, cv-vi.pdf, rebuild-cv.bat, tài liệu; mới: figures.js, cv.html; bỏ: bg-3d.js, scroll-fx.js
+**Nội dung:**
+- **Trang chủ dựng lại:** khoảng 2.930 chữ còn khoảng 690 (EN) và 830 (VI) chữ hiện sẵn; 14 màn còn 6 trên máy tính, 24 còn dưới 10 trên điện thoại. Chi tiết chuyển vào dòng bấm mở.
+- **Màn đầu** có đủ hai kết quả, nút Liên hệ và Tải CV; sơ đồ SOP → việc hằng ngày → KPI bấm từng bước được, dữ liệu mẫu.
+- **Hình vẽ lại bằng HTML** (`figures.js`): chữ đọc được trên điện thoại, đổi theo EN/VI.
+- **CV:** in từ trang riêng `cv.html`, mỗi bản 2 trang A4 (trước 12 và 11 trang); đường dẫn PDF giữ nguyên.
+- **Bỏ:** nền tối, khối 3D, hiệu ứng cuộn GSAP, nút menu và chấm điều hướng, dải thẻ công nghệ, các mục «Cách tôi làm việc», «Phù hợp với», «Web (đang học)»; Vivi Soul rời trang chủ.
+- **Case study:** cùng màu, phông và hình với trang chủ, nội dung giữ nguyên; nút cuối trang đổi thành «Liên hệ».
+**Lý do / ghi chú:** Chức danh, công ty, thời gian, gạch đầu dòng của Experience và Education giữ nguyên văn. Đổi số trong script.js thì in lại CV và kiểm vẫn 2 trang. Các hình SVG cũ trong `projects/` không còn trang nào dùng, giữ lại.
 
 ## [2026-12-27] — Trang case study cũng nhớ ngôn ngữ từ `?lang=`
 **Agent/Người thực hiện:** Claude Code (Denis: "Sửa luôn trang case study rồi đẩy")

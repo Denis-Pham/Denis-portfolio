@@ -10,10 +10,13 @@
 | Muốn sửa | Mở file | Tìm |
 |---|---|---|
 | Kinh nghiệm làm việc (bullet, chức danh, công ty, thời gian) | `script.js` | `const experience` |
-| Dự án (tên, mô tả, tag, link) | `script.js` | `const projects` (phần tử ĐẦU = Featured Project) |
+| Dự án (tên, một câu mô tả, link) | `script.js` | `const projects` (`size` quyết định chỗ đứng: `lead` khối KPI lớn, `mid` khối vừa, `tool` dòng bấm mở, `demo` có nút bấm thử, `line` một dòng) |
+| Bốn quy trình trong phần mở của Hasaki | `script.js` | `const workflows` |
+| Sơ đồ SOP → việc → KPI ở đầu trang | `script.js` | `const loop` |
+| Chữ trong hình vẽ KPI, task, Monitor Retail | `figures.js` | tìm đúng câu chữ (dữ liệu trong hình là bịa, **không** thay bằng số thật của công ty) |
 | Kỹ năng | `script.js` | `const skills` |
 | Học vấn / chứng chỉ | `script.js` | `const education` |
-| Câu chữ "khung trang" — hero, About, tiêu đề section, Contact | **CẢ HAI NƠI**: bản EN trong `index.html` (tìm đúng câu tiếng Anh) **và** bản VI trong `script.js` → `const UI_I18N` | ví dụ tìm `Open to new opportunities` |
+| Câu chữ "khung trang" — đầu trang, tiêu đề mục, Contact | **CẢ HAI NƠI**: bản EN trong `index.html` (tìm đúng câu tiếng Anh) **và** bản VI trong `script.js` → `const UI_I18N` | ví dụ tìm `Open to new opportunities` |
 
 **Mỗi chuỗi có 2 bản ngôn ngữ** dạng:
 ```js
@@ -21,7 +24,7 @@
 ```
 Sửa cả hai (hoặc một, nếu chỉ muốn đổi 1 ngôn ngữ). Chuỗi đơn (`'SQL'`) dùng chung cho cả 2 ngôn ngữ.
 
-**Đánh dấu số liệu nổi bật:** trong bullet kinh nghiệm, bọc `**như này**` → chữ hiện màu xanh accent. Ví dụ: `'phủ **300+** cửa hàng'`.
+**Đánh dấu số liệu nổi bật:** trong bullet kinh nghiệm, bọc `**như này**` → chữ in đậm. Ví dụ: `'phủ **300+** cửa hàng'`.
 
 ---
 
@@ -51,12 +54,13 @@ git push
 ## Sau khi sửa nội dung: in lại CV
 
 Nút "Download CV" trỏ vào `cv.pdf` / `cv-vi.pdf` — file tĩnh, KHÔNG tự đổi theo trang.
+Hai file này in từ `cv.html`, trang CV riêng lấy chữ thẳng từ `script.js` (câu giới thiệu và ba con số đầu CV nằm trong chính `cv.html`). Mỗi bản phải gọn trong **2 trang A4**.
 Sửa chữ xong: để `start-preview.bat` đang chạy, double-click **`rebuild-cv.bat`** → 2 CV được in lại tự động (đợi vài giây, file trên Google Drive có thể hiện chậm chút). Nhớ commit cả 2 file PDF khi push.
 
 ---
 
 ## Những gì ĐỪNG tự sửa (gọi Claude)
 
-- Màu sắc, layout, hiệu ứng (CSS trong `index.html`, `style.css`, `scroll-fx.js`, `bg-3d.js`)
+- Màu sắc, layout, hiệu ứng (`style.css`, dùng chung cho trang chủ, case study và CV)
 - Thêm section mới / đổi cấu trúc card
-- Nếu đổi các file `.js` về logic: nhớ bump `?v=` trong `index.html` (3 chỗ `script src`) để trình duyệt người xem không dùng bản cache cũ — sửa THUẦN NỘI DUNG trong `script.js` thì nên bump luôn cho chắc.
+- Nếu đổi các file `.js` về logic: nhớ bump `?v=` trong `index.html`, `case-study.html`, `cv.html` để trình duyệt người xem không dùng bản cache cũ — sửa THUẦN NỘI DUNG trong `script.js` thì nên bump luôn cho chắc.

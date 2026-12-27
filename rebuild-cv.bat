@@ -4,10 +4,10 @@ cd /d "%~dp0"
 set CHROME="C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 echo Dang in cv.pdf (EN)...
-%CHROME% --headless=new --disable-gpu --no-first-run --no-pdf-header-footer --user-data-dir="%TEMP%\cv-rebuild-en" --print-to-pdf="%~dp0cv.pdf" --virtual-time-budget=12000 "http://localhost:5173/?print=1"
+%CHROME% --headless=new --disable-gpu --no-first-run --no-pdf-header-footer --user-data-dir="%TEMP%\cv-rebuild-en" --print-to-pdf="%~dp0cv.pdf" --virtual-time-budget=12000 "http://localhost:5173/cv.html?lang=en"
 
 echo Dang in cv-vi.pdf (VI)...
-%CHROME% --headless=new --disable-gpu --no-first-run --no-pdf-header-footer --user-data-dir="%TEMP%\cv-rebuild-vi" --print-to-pdf="%~dp0cv-vi.pdf" --virtual-time-budget=12000 "http://localhost:5173/?print=1&lang=vi"
+%CHROME% --headless=new --disable-gpu --no-first-run --no-pdf-header-footer --user-data-dir="%TEMP%\cv-rebuild-vi" --print-to-pdf="%~dp0cv-vi.pdf" --virtual-time-budget=12000 "http://localhost:5173/cv.html?lang=vi"
 
 echo.
 echo Xong! cv.pdf va cv-vi.pdf da duoc in lai (file tren Google Drive co the hien cham vai giay).
