@@ -57,6 +57,6 @@ Sửa chữ xong: để `start-preview.bat` đang chạy, double-click **`rebuil
 
 ## Những gì ĐỪNG tự sửa (gọi Claude)
 
-- Màu sắc, layout, hiệu ứng (CSS trong `index.html`, `style.css`, `scroll-fx.js`, `bg-3d.js`)
+- Màu sắc, layout, hiệu ứng (CSS trong `index.html`, `style.css`, `scroll-fx.js`, `stores-3d.js`)
 - Thêm section mới / đổi cấu trúc card
 - Nếu đổi các file `.js` về logic: nhớ bump `?v=` trong `index.html` (3 chỗ `script src`) để trình duyệt người xem không dùng bản cache cũ — sửa THUẦN NỘI DUNG trong `script.js` thì nên bump luôn cho chắc.

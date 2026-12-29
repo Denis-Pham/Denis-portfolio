@@ -17,7 +17,7 @@
 
 /* Scroll choreography support (scroll-fx.js)
    — the old load-once section fadeIn was replaced by per-element
-   GSAP ScrollTrigger reveals. */
+   GSAP ScrollTrigger reveals; the hero intro is CSS (below). */
 
 /* reading progress bar */
 #progress {
@@ -29,6 +29,33 @@
   background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
   pointer-events: none;
 }
+
+/* hero intro — starts with the first paint, everything settled within ~0.9s.
+   The main buttons only slide: they are readable and clickable from frame one. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: hero-wipe 0.6s var(--ease-signature) backwards; }
+  .hero .cta { animation: hero-lift 0.5s var(--ease-signature) backwards; }
+  .hero .eyebrow, .hero .role, .hero .tagline, .hero-stats .stat > *, .hero-meta, .hero-tech {
+    animation: hero-rise 0.5s var(--ease-signature) backwards;
+  }
+  .hero .role { animation-delay: 0.06s; }
+  .hero .tagline { animation-delay: 0.1s; }
+  .hero-stats .stat > * { animation-delay: calc(0.14s + var(--i, 0) * 0.05s); }
+  .hero-stats .stat:nth-child(2) { --i: 1; }
+  .hero-stats .stat:nth-child(3) { --i: 2; }
+  .hero-stats .stat:nth-child(4) { --i: 3; }
+  .hero-stats .stat::before {
+    transform-origin: 0 50%;
+    animation: hero-bar 0.5s var(--ease-signature) calc(0.2s + var(--i, 0) * 0.05s) backwards;
+  }
+  .hero-meta { animation-delay: 0.3s; }
+  .hero-tech { animation-delay: 0.36s; }
+}
+/* negative insets keep Crimson Pro accents and descenders out of the clip edge */
+@keyframes hero-wipe { from { clip-path: inset(-10% 100% -10% 0); transform: translateY(14px); } to { clip-path: inset(-10% -5% -10% 0); transform: none; } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes hero-lift { from { transform: translateY(12px); } }
+@keyframes hero-bar { from { transform: scaleX(0); } }
 
 /* word-reveal wrappers for section headings */
 .w { display: inline-block; overflow: hidden; vertical-align: bottom; }
@@ -70,11 +97,11 @@
   section, section *, .w > span { opacity: 1 !important; transform: none !important; }
   /* visual-only blocks that bloat the PDF — hide for a compact CV */
   .project-thumb, .featured-project-thumb, .hero-tech, .eyebrow,
-  .loop-card, .hero .cta, .section-lede, #stage,
+  .loop-card, .hero .cta, .section-lede,
   .dot-nav, .lang-toggle,
   .cred, .featured-cta, .nav-mobile-tools, .mobile-menu, /* iteration-2 chrome: web-only */
   .co-badge { display: none !important; } /* print strips backgrounds → white-on-white monogram */
-  .hero::before { display: none !important; }
+  .hero::before, .hero::after, .stores { display: none !important; }
   .about-grid { grid-template-columns: 1fr !important; } /* loop-card hidden — don't leave an empty track */
   body { background: white !important; color: black !important; font-size: 10pt !important; line-height: 1.45 !important; }
   section, .hero { padding: 14px 0 !important; background: white !important; }

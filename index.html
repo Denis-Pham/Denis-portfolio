@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261230">
   <style>
     /* ===== Theme tokens (Light Professional) ===== */
     :root {
@@ -330,7 +330,7 @@
     }
 
     /* ===== Sections ===== */
-    section { padding: 90px 0; position: relative; z-index: 1; } /* above #stage */
+    section { padding: 90px 0; position: relative; z-index: 1; }
     /* anchor CTAs land below the ~68px sticky header (native smooth scroll, no JS offset) */
     section[id] { scroll-margin-top: 72px; }
     section h2 {
@@ -390,13 +390,20 @@
     }
     .hero > .wrap { position: relative; z-index: 1; }
 
-    /* ===== Full-page 3D wireframe world (bg-3d.js) ===== */
-    #stage {
-      position: fixed; inset: 0;
-      z-index: 0;
-      pointer-events: none; /* content stays fully interactive */
+    /* shops beside the text (stores-3d.js sets left/top/size); above the section colour, below its content */
+    .stores { position: absolute; z-index: -1; pointer-events: none; }
+    .stores canvas { display: block; width: 100%; height: 100%; }
+    @media (max-width: 899px) {
+      .stores { display: none; }
+      .hero::after { /* still picture of the same shops: no Three.js on phones */
+        content: ''; position: absolute; top: 4px; right: 6px; z-index: -1;
+        width: clamp(150px, 38vw, 280px); aspect-ratio: 87 / 71;
+        background: url(stores-light.webp) center / contain no-repeat;
+        animation: hero-rise 0.6s var(--ease-signature) backwards;
+      }
+      :root[data-theme="dark"] .hero::after { background-image: url(stores-dark.webp); }
     }
-    @media (max-width: 900px) { #stage { display: none; } } /* mobile keeps the 2D page */
+    @media (max-width: 349px) { .hero::after { display: none; } }
 
     /* Hero stats — ONE divided evidence panel (was 4 separate glass cards) */
     .hero-stats {
@@ -439,7 +446,7 @@
       line-height: 1.1;
       letter-spacing: -0.02em;
       white-space: nowrap;
-      /* count-up (0→300) must not jitter the panel width */
+      /* digits line up across the four stats */
       font-variant-numeric: lining-nums tabular-nums;
     }
     .hero-stats .stat .stat-value .unit { color: var(--accent); }
@@ -998,7 +1005,7 @@
     }
 
     /* ===== Reduced motion — quality floor ===== */
-    /* scroll-fx.js and bg-3d.js gate their own animation; this covers the CSS side:
+    /* scroll-fx.js and stores-3d.js gate their own animation; this covers the CSS side:
        the infinite eyebrow pulse, smooth scroll, and every transition/keyframe. */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1013,8 +1020,6 @@
 </head>
 <body>
 
-  <!-- Full-page 3D wireframe world (bg-3d.js) — fixed behind all content -->
-  <canvas id="stage" aria-hidden="true"></canvas>
 
   <!-- Reading progress bar (scroll-fx.js drives scaleX) -->
   <div id="progress" aria-hidden="true"></div>
@@ -1075,6 +1080,7 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero">
+    <div class="stores" data-scene="city" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <span class="eyebrow">Open to new opportunities</span>
       <h1>Denis Pham</h1>
@@ -1146,6 +1152,7 @@
 
   <!-- ===== ABOUT ===== -->
   <section id="about">
+    <div class="stores" data-scene="loop" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <p class="section-kicker">About</p>
       <h2>I turn operating data into decisions teams can act on.</h2>
@@ -1207,6 +1214,7 @@
 
   <!-- ===== SKILLS ===== -->
   <section id="skills" style="background: var(--surface-glass);">
+    <div class="stores" data-scene="tools" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <p class="section-kicker">Skills</p>
       <h2>What I bring</h2>
@@ -1217,6 +1225,7 @@
 
   <!-- ===== EXPERIENCE ===== -->
   <section id="experience">
+    <div class="stores" data-scene="steps" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <p class="section-kicker">Experience</p>
       <h2>Where I've worked</h2>
@@ -1227,6 +1236,7 @@
 
   <!-- ===== FEATURED PROJECT ===== -->
   <section class="featured-project" id="featured-project">
+    <div class="stores" data-scene="chart" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <p class="section-kicker">Featured Project</p>
       <h2>The work I'm proudest of right now</h2>
@@ -1236,6 +1246,7 @@
 
   <!-- ===== PROJECTS ===== -->
   <section id="projects">
+    <div class="stores" data-scene="screens" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <p class="section-kicker">Projects</p>
       <h2>Selected work</h2>
@@ -1246,6 +1257,7 @@
 
   <!-- ===== EDUCATION ===== -->
   <section id="education" style="background: var(--surface-glass);">
+    <div class="stores" data-scene="books" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <p class="section-kicker">Education</p>
       <h2>Background</h2>
@@ -1255,6 +1267,8 @@
 
   <!-- ===== CONTACT ===== -->
   <section class="contact" id="contact">
+    <div class="stores" data-scene="talk" data-side="left" aria-hidden="true"><canvas></canvas></div>
+    <div class="stores" data-scene="talk" data-side="right" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <div class="contact-avail"><span class="avail-badge">Available for new projects</span></div>
       <p class="section-kicker">Contact</p>
@@ -1283,7 +1297,7 @@
 
   <!-- ?v= busts browser caches when these files change — bump on each deploy touching JS -->
   <script src="script.js?v=20261229"></script>
-  <!-- 3D KPI Skyline hero — Three.js via CDN import map, no build step.
+  <!-- Coloured 3D models beside the text (stores-3d.js) — Three.js via CDN import map, no build step.
        Loads lazily after first paint; skipped on mobile / no-WebGL. -->
   <script type="importmap">
   {
@@ -1292,10 +1306,10 @@
     }
   }
   </script>
-  <script type="module" src="bg-3d.js?v=20260703"></script>
+  <script type="module" src="stores-3d.js?v=20261230"></script>
   <!-- Scroll choreography — GSAP + ScrollTrigger via CDN, graceful no-op if blocked -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="scroll-fx.js?v=20260703"></script>
+  <script src="scroll-fx.js?v=20261230"></script>
 </body>
 </html>

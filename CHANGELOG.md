@@ -8,29 +8,29 @@
 
 Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analyst / Performance Specialist tại Hasaki Vietnam — để giới thiệu kỹ năng phân tích dữ liệu, dashboard và các tool nội bộ đã build. Deploy lên GitHub Pages.
 
-## 🗂 Kết cấu project (cập nhật 2026-12-27)
+## 🗂 Kết cấu project (cập nhật 2026-12-29)
 
 | File | Vai trò |
 |---|---|
-| `index.html` | Khung trang chủ + chữ giao diện bản EN. Thứ tự: Hero (sơ đồ SOP → việc → KPI) → Hệ thống ở Hasaki → Kinh nghiệm → Bấm thử → Kỹ năng, học vấn → Liên hệ |
-| `script.js` | **Toàn bộ nội dung nằm ở đây**: `projects`, `experience`, `workflows`, `skills`, `education`, `loop`, `UI_I18N` (chữ giao diện bản VI) + render functions. Sửa nội dung = sửa array |
-| `figures.js` | Hình vẽ minh hoạ (dữ liệu mẫu), dùng chung cho trang chủ và case study |
-| `style.css` | **Một file style cho mọi trang**, biến màu ở đầu file |
+| `index.html` | Khung trang + toàn bộ style chính (inline `<style>`, CSS variables ở `:root`). Các section: Hero → About → Skills → Experience → Featured Project → Projects → Education → Contact |
+| `script.js` | **Toàn bộ nội dung nằm ở đây** — 4 data arrays (`skills`, `experience`, `projects`, `education`) + render functions. Sửa nội dung = sửa array, không cần đụng HTML |
+| `style.css` | Style phụ: animations + print stylesheet (xuất PDF làm CV) |
+| `scroll-fx.js` | Chữ và thẻ hiện khi cuộn, chấm mục bên trái, viên xanh trên menu (GSAP) |
+| `stores-3d.js` | Hình 3D cạnh chữ, mỗi mục một cụm (Three.js); điện thoại dùng ảnh tĩnh `stores-light.webp`, `stores-dark.webp` |
 | `case-study.html` + `case-study.js` | Case study theo `?id=` |
-| `cv.html` | Trang CV 2 trang A4, lấy chữ từ `script.js`; in ra `cv.pdf`, `cv-vi.pdf` |
 | `demo/` | Hai demo tĩnh, dữ liệu bịa |
-| `README.md`, `EDIT-CONTENT.md`, `DESIGN-SYSTEM-PROMPT.md` | Tổng quan · cách tự sửa chữ · hệ thiết kế |
+| `README.md` | Hướng dẫn template gốc (customize, chạy local, deploy GitHub Pages) |
 | `CHANGELOG.md` | File này — lịch sử update + quy ước làm việc |
 
 **Stack:** HTML + CSS + JavaScript thuần, không framework, không build tool. Chạy local: `python3 -m http.server 5173`.
 
 ## 📋 Quy ước cho AI agents
 
-0. **Đọc `DESIGN-SYSTEM-PROMPT.md` trước khi viết bất kỳ UI nào.** Nền trắng, một phông Be Vietnam Pro, màu có nghĩa (xanh lá = SOP, xanh dương = việc hằng ngày, vàng cam = KPI), không gradient, không nền tối. (`DESIGN.md` là bài phân tích Notion của bản trước 27/12/2026, chỉ còn để tham khảo.)
+0. **Đọc `DESIGN.md` (Notion design analysis) trước khi viết bất kỳ UI nào.** Áp dụng có chọn lọc: canvas giấy ấm + card trắng, CTA pill, shadow nhiều lớp mờ, hairline border, màu accent phụ (violet/teal/amber) chỉ dùng TRANG TRÍ. **Ngoại lệ của project này:** heading dùng serif Crimson Pro (chữ ký riêng, không đổi sang Inter), accent chính giữ #2563eb + gradient xanh→tím cho CTA.
 1. **Đọc `CHANGELOG.md` này trước** khi thay đổi bất cứ thứ gì.
 2. Sau mỗi thay đổi, **thêm 1 entry mới lên ĐẦU mục "Lịch sử update"** theo format mẫu bên dưới.
 3. Nội dung (text, dự án, kinh nghiệm) sửa trong `script.js` — **không hard-code nội dung vào HTML**.
-4. Màu sắc sửa qua CSS variables ở `:root` trong `style.css`, không hard-code màu rải rác.
+4. Màu sắc / theme sửa qua CSS variables ở `:root` trong `index.html` — không hard-code màu rải rác.
 5. Không thêm framework / build tool — giữ project deploy thẳng lên GitHub Pages được.
 6. Không xóa các tag `[TODO]` khi chưa có thông tin thật từ Denis — đó là chỗ chờ anh ấy điền.
 
@@ -58,6 +58,18 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 ---
 
 # 📅 Lịch sử update
+
+## [2026-12-29] — Hình 3D màu cạnh chữ ở mọi mục, sửa lỗi hiện chữ
+**Agent/Người thực hiện:** Claude Code (Denis: "Làm bản thử", "Ưng, làm tiếp", "Đưa lên đi")
+**Files thay đổi:** thêm stores-3d.js, stores-light.webp, stores-dark.webp; xoá bg-3d.js; index.html, style.css, scroll-fx.js; DESIGN-SYSTEM-PROMPT.md, EDIT-CONTENT.md; bump style.css, scroll-fx.js, stores-3d.js ?v=20261230
+**Nội dung:**
+- Thay nền nét xám sau chữ bằng chín cụm hình khối màu đứng cạnh chữ, mỗi mục một ý: phố cửa hàng (màn đầu), SOP → việc → KPI (Giới thiệu), sáu món đồ theo sáu thẻ (Kỹ năng), bậc thang theo số công việc (Kinh nghiệm), cửa hàng xếp thành cột (Hasaki KPI), bốn màn hình (Dự án), chồng sách theo số bằng (Học vấn), hai cửa hàng trò chuyện (Liên hệ).
+- Màn đầu hiện bằng CSS ngay từ lần vẽ đầu: hết cảnh chữ hiện rồi tắt, nút chính bấm được ngay. Bỏ đếm số từ 0.
+- Chữ và thẻ hiện sớm hơn, một lần; cuộn nhanh thì hiện luôn.
+- Đang ở đầu trang thì không chấm nào bên trái sáng.
+- Dưới 900px không tải Three.js, chỉ có ảnh tĩnh ở màn đầu.
+- Phần đầu file này trả về đúng kết cấu và quy ước của giao diện đang dùng.
+**Lý do / ghi chú:** Chỗ đứng của từng cụm đo theo chữ thật (`PLACE` trong stores-3d.js), thiếu chỗ thì tự ẩn. Thêm công việc hay bằng cấp trong script.js thì bậc thang và chồng sách tự thêm theo.
 
 ## [2026-12-27] — Quay lại giao diện trước đợt làm lại
 **Agent/Người thực hiện:** Claude Code (Denis: "bản mới còn nhìn chán hơn bản cũ nữa", "quay lại bản cũ đi")
