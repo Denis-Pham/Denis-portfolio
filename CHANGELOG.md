@@ -59,6 +59,14 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-29] — Thanh menu không còn xuống hai dòng
+**Agent/Người thực hiện:** Claude Code (Denis: "Sửa luôn thanh menu xuống dòng rồi đẩy")
+**Files thay đổi:** index.html
+**Nội dung:**
+- Cửa sổ 821–1160px: ẩn chức danh cạnh tên để sáu mục menu đủ chỗ trên một dòng.
+- Cửa sổ 821–960px: chữ menu và khoảng cách gọn lại (trước đây chỉ từ 900px trở xuống).
+**Lý do / ghi chú:** Bản tiếng Việt vỡ dòng từ khoảng 1100px trở xuống, bản tiếng Anh từ khoảng 1045px. Khi tắt chuyển động, nút Liên hệ rộng thêm 36px nên hai mốc được tính theo trường hợp đó. Thêm mục menu mới thì đo lại.
+
 ## [2026-12-29] — Hình 3D màu cạnh chữ ở mọi mục, sửa lỗi hiện chữ
 **Agent/Người thực hiện:** Claude Code (Denis: "Làm bản thử", "Ưng, làm tiếp", "Đưa lên đi")
 **Files thay đổi:** thêm stores-3d.js, stores-light.webp, stores-dark.webp; xoá bg-3d.js; index.html, style.css, scroll-fx.js; DESIGN-SYSTEM-PROMPT.md, EDIT-CONTENT.md; bump style.css, scroll-fx.js, stores-3d.js ?v=20261230

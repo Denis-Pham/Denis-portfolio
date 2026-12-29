@@ -222,7 +222,8 @@
       margin-left: 12px; padding-left: 12px;
       border-left: 1px solid var(--border);
     }
-    @media (max-width: 760px) { .logo-role { display: none; } }
+    /* 821–1160px: the six links need the room; ≤820px they fold into the burger */
+    @media (max-width: 760px), (min-width: 821px) and (max-width: 1160px) { .logo-role { display: none; } }
 
     /* EN/VI language toggle — header + sidebar */
     .lang-toggle {
@@ -981,7 +982,10 @@
       .about-extra { grid-template-columns: 1fr; gap: 32px; }
       .loop-card { max-width: 380px; }
       .featured-project-card { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 960px) {
       nav.links a { margin-left: 18px; font-size: 13px; }
+      nav.links .lang-toggle { margin-left: 8px; }
     }
     @media (max-width: 620px) {
       .principles-grid { grid-template-columns: 1fr; }
