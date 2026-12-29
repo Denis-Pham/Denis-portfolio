@@ -45,9 +45,9 @@
       const inner = document.createElement('span'); inner.textContent = part;
       w.appendChild(inner); el.appendChild(w);
     });
-    reveal(el, 'top 94%', gsap.fromTo(el.querySelectorAll('.w > span'),
+    reveal(el, 'top 100%', gsap.fromTo(el.querySelectorAll('.w > span'),
       { yPercent: 110 },
-      { yPercent: 0, duration: 0.6, ease: 'power3.out', stagger: 0.035, paused: true }));
+      { yPercent: 0, duration: 0.35, ease: 'power3.out', stagger: { amount: 0.1 }, paused: true }));
   });
 
   // ---------- generic reveals (per-element trigger = natural stagger) ----------

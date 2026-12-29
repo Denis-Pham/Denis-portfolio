@@ -83,7 +83,7 @@ Theme = một bộ override biến CSS. Trang có 2 theme: light (mặc định)
 ## 5. Motion
 
 - Easing chuẩn: `cubic-bezier(0.22, 1, 0.36, 1)`; transition màu/viền 0.2s ease.
-- Scroll: reveal một lần, ngay trước khi mắt tới (y:32→0, opacity 0→1, 0.5s), heading word-reveal (chữ trượt lên từ mask, 0.6s); cuộn nhanh thì hiện luôn trạng thái cuối. Không đếm số từ 0.
+- Scroll: reveal một lần, ngay trước khi mắt tới (y:32→0, opacity 0→1, 0.5s), heading word-reveal (chữ trượt lên từ mask, 0.35s); cuộn nhanh thì hiện luôn trạng thái cuối. Không đếm số từ 0.
 - Hero entrance: CSS, chạy từ lần vẽ đầu, xong trong ~0.9s (`style.css`) — h1 wipe bằng clip-path (kinetic signature duy nhất), các phần tử còn lại stagger theo.
 - Nav scrollspy: pill gradient "du hành" giữa các mục nav theo section đang đọc.
 - **Tôn trọng `prefers-reduced-motion`**: mọi animation phải có trạng thái tĩnh hoàn chỉnh (số hiện đủ, pose đứng yên).

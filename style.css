@@ -96,7 +96,7 @@
      force everything visible so the printed CV is always complete */
   section, section *, .w > span { opacity: 1 !important; transform: none !important; }
   /* visual-only blocks that bloat the PDF — hide for a compact CV */
-  .project-thumb, .featured-project-thumb, .hero-tech, .eyebrow,
+  .project-thumb, .featured-figure, .hero-tech, .eyebrow, .more-btn,
   .loop-card, .hero .cta, .section-lede,
   .dot-nav, .lang-toggle,
   .cred, .featured-cta, .nav-mobile-tools, .mobile-menu, /* iteration-2 chrome: web-only */

@@ -5,7 +5,7 @@ Pure HTML + CSS + JavaScript — no frameworks, no build tools.
 
 ## Sections
 
-Hero → About → Skills → Experience timeline → Featured project → Projects grid → Education → Contact
+Hero → About → Skills → Featured project → Experience timeline → Projects grid → Education → Contact
 
 ## Files
 

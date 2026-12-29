@@ -15,12 +15,12 @@
   <g>
     <rect x="228" y="68" width="184" height="84" rx="10" fill="#ffffff" stroke="#e6e4e0"/>
     <rect x="244" y="84" width="72" height="10" rx="3" fill="#a8a5a0"/>
-    <text x="244" y="134" font-size="30" font-weight="700" fill="#7c3aed">12 KPI</text>
+    <text x="244" y="134" font-size="30" font-weight="700" fill="#7c3aed">50+ KPI</text>
   </g>
   <g>
     <rect x="432" y="68" width="184" height="84" rx="10" fill="#ffffff" stroke="#e6e4e0"/>
     <rect x="448" y="84" width="64" height="10" rx="3" fill="#a8a5a0"/>
-    <text x="448" y="134" font-size="30" font-weight="700" fill="#0d9488">98.2%</text>
+    <polyline points="448,132 474,118 500,124 526,110 552,116 578,104 600,108" fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <!-- bar chart panel -->
   <rect x="24" y="172" width="392" height="204" rx="10" fill="#ffffff" stroke="#e6e4e0"/>

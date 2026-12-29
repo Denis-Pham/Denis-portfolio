@@ -237,6 +237,7 @@ const projects = [
         label: { en: 'To build the monthly report', vi: 'Thời gian làm báo cáo tháng' } },
       { value: '50+ KPIs', label: { en: 'Across 100+ data fields', vi: 'Trên 100+ trường dữ liệu' } }
     ],
+    note: { en: 'Internal company system — illustrated with mockups', vi: 'Hệ thống nội bộ công ty — hình minh họa' },
     links: { live: '', github: '', caseStudy: '' }
   },
   {
@@ -284,6 +285,7 @@ const projects = [
     links: { live: '', github: '', caseStudy: '' }
   },
   {
+    more: true,
     title: { en: 'Operations Workflows', vi: 'Bộ Quy trình Vận hành' },
     summary: {
       en: "Standardized, auditable workflows I've built from zero — and keep improving — for recurring retail-operations events, separate from the daily task-execution system. Each breaks into assigned, tracked tasks so every site runs to the same standard. Four examples:",
@@ -306,6 +308,7 @@ const projects = [
     links: { live: '', github: '', caseStudy: '' }
   },
   {
+    more: true,
     title: 'Bills Dashboard',
     summary: {
       en: 'Another control board in the KPI toolkit: turns raw payment-receipt files into a heatmap of bills × hour × day of the week, plus a cash-deposit calculator. FastAPI backend + static frontend.',
@@ -318,6 +321,7 @@ const projects = [
     links: { live: '', github: '', caseStudy: '' }
   },
   {
+    more: true,
     title: { en: 'Skill Review Dashboard', vi: 'Dashboard Kế hoạch Xử lý Skill' },
     summary: {
       en: 'One board for cleaning up the Retail training-skill catalogue. Every skill gets a decision: keep, merge, cut, use as reference or review. The board flags duplicates and conflicts between documents and skills, and tracks the training plan and its results. It updates from Google Sheets and exports to Excel.',
@@ -353,6 +357,7 @@ const projects = [
     links: { live: 'demo/family-hub/', github: '', caseStudy: '' }
   },
   {
+    more: true,
     title: { en: 'Neo — Personal AI Assistant', vi: 'Neo — Trợ lý AI Cá nhân' },
     summary: {
       en: 'An AI assistant that runs around the clock on a Mac mini at home. The agent itself is the open-source Hermes Agent; I built the phone app around it, with my tasks, chat and knowledge base in one place. Neo fits tasks into my free hours, and its knowledge base keeps only what I approve.',
@@ -379,6 +384,7 @@ const projects = [
     links: { live: 'demo/hub-giang-vien/', github: '', caseStudy: '' }
   },
   {
+    more: true,
     title: 'Vivi Soul Landing Page',
     summary: {
       en: 'Dark cinematic landing page for an AI music YouTube channel. Data-driven track cards rendered via JavaScript, fully responsive, deployed to GitHub Pages.',
@@ -558,8 +564,8 @@ function renderContactReasons() {
 function renderTimeline() {
   const timeline = document.getElementById('timeline');
   if (!timeline) return;
-  timeline.innerHTML = experience.map(job => `
-    <div class="timeline-item">
+  timeline.innerHTML = experience.map((job, i) => `
+    <div class="timeline-item${i > 1 ? ' is-more' : ''}">
       <p class="period">${job.period}</p>
       <h3>${job.role}</h3>
       <p class="company">${brandBadgeHTML(job.brand)}${job.company}</p>
@@ -614,11 +620,16 @@ function renderFeaturedProject() {
   ` : '';
 
   container.innerHTML = `
-    <div class="featured-project-thumb">${thumb}</div>
+    <div class="featured-figure">
+      <div class="featured-project-thumb">${thumb}</div>
+      ${p.note ? `<p class="project-note">${t(p.note)}</p>` : ''}
+    </div>
     <div class="featured-project-content">
       <h3>${t(p.title)}</h3>
       <p>${t(p.summary)}</p>
       ${evidenceHTML}
+    </div>
+    <div class="featured-side">
       ${metricsHTML}
       <div class="tags">${p.tags.map(tagHTML).join('')}</div>
       <div class="actions">${renderProjectActions(p)}</div>
@@ -637,7 +648,7 @@ function renderProjects() {
       ? `<img src="${p.image}" alt="${t(p.title)}" loading="lazy">`
       : p.initial;
     return `
-      <div class="project-card${i === 0 ? ' project-card--lead' : ''}${p.items ? ' project-card--wide' : ''}">
+      <div class="project-card${i === 0 ? ' project-card--lead' : ''}${p.items ? ' project-card--wide' : ''}${p.more ? ' is-more' : ''}">
         <div class="project-thumb">${thumb}</div>
         <div class="project-body">
           ${p.badge ? `<span class="project-badge">${t(p.badge)}</span>` : ''}
@@ -651,6 +662,30 @@ function renderProjects() {
       </div>
     `;
   }).join('');
+}
+
+// "Show more" under the timeline and the project grid. What folds: roles after the second one
+// (headline stays) and projects marked `more: true`. Printing ignores it (see index.html).
+function setupMore() {
+  document.querySelectorAll('.more-btn').forEach(btn => {
+    const box = document.getElementById(btn.dataset.more);
+    const n = box.querySelectorAll('.is-more').length;
+    const label = btn.dataset.more === 'timeline'
+      ? { en: `Show details of ${n} earlier roles`, vi: `Xem chi tiết ${n} công việc trước đó` }
+      : { en: `Show ${n} more projects`, vi: `Xem thêm ${n} dự án` };
+    const set = open => {
+      box.classList.toggle('is-short', !open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? t({ en: 'Show less', vi: 'Thu gọn' }) : t(label);
+      if (window.ScrollTrigger) ScrollTrigger.refresh(); // everything below has moved
+    };
+    set(false);
+    btn.addEventListener('click', () => {
+      const open = box.classList.contains('is-short');
+      set(open);
+      if (!open) btn.scrollIntoView({ block: 'center', behavior: 'instant' }); // stay with the button, not in the next section
+    });
+  });
 }
 
 function renderEducation() {
@@ -853,5 +888,7 @@ renderAboutExtras();
 renderTimeline();
 renderFeaturedProject();
 renderProjects();
+setupMore();
 renderEducation();
 renderContactReasons();
+document.documentElement.classList.remove('vi-wait'); // words are in place, show the page

@@ -8,11 +8,11 @@
 
 Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analyst / Performance Specialist tại Hasaki Vietnam — để giới thiệu kỹ năng phân tích dữ liệu, dashboard và các tool nội bộ đã build. Deploy lên GitHub Pages.
 
-## 🗂 Kết cấu project (cập nhật 2026-12-29)
+## 🗂 Kết cấu project (cập nhật 2026-12-30)
 
 | File | Vai trò |
 |---|---|
-| `index.html` | Khung trang + toàn bộ style chính (inline `<style>`, CSS variables ở `:root`). Các section: Hero → About → Skills → Experience → Featured Project → Projects → Education → Contact |
+| `index.html` | Khung trang + toàn bộ style chính (inline `<style>`, CSS variables ở `:root`). Các section: Hero → About → Skills → Featured Project → Experience → Projects → Education → Contact |
 | `script.js` | **Toàn bộ nội dung nằm ở đây** — 4 data arrays (`skills`, `experience`, `projects`, `education`) + render functions. Sửa nội dung = sửa array, không cần đụng HTML |
 | `style.css` | Style phụ: animations + print stylesheet (xuất PDF làm CV) |
 | `scroll-fx.js` | Chữ và thẻ hiện khi cuộn, chấm mục bên trái, viên xanh trên menu (GSAP) |
@@ -58,6 +58,18 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 ---
 
 # 📅 Lịch sử update
+
+## [2026-12-30] — Trang ngắn lại, nút chính vào màn đầu điện thoại
+**Agent/Người thực hiện:** Claude Code (Denis: "Thử cả sáu chỗ", "Ưng, đẩy lên")
+**Files thay đổi:** index.html, style.css, script.js, scroll-fx.js, projects/kpi-dashboard.svg; README.md, EDIT-CONTENT.md, DESIGN-SYSTEM-PROMPT.md; bump script.js ?v=20261230, style.css và scroll-fx.js ?v=20261230b
+**Nội dung:**
+- Điện thoại: ba nút chính đứng trên dải số, nằm trọn trong màn đầu 390×664 và 360×640. Link trong thẻ dự án cao 44px.
+- Hình KPI: «50+ KPI» cho khớp phần chữ, bỏ con số 98.2%, thêm nhãn hình minh họa.
+- Máy tính: thẻ KPI đặt ba số, tag và nút case study dưới hình. Thẻ dự án rộng đặt hình cạnh phần tóm tắt nên thẻ hẹp bên cạnh hết ô trống.
+- Tiêu đề hiện sớm và nhanh hơn khi cuộn.
+- Người xem tiếng Việt không còn thấy tiếng Anh nháy lên lúc mở trang.
+- Dự án nổi bật đứng trước Kinh nghiệm. Từ công việc thứ ba, phần chi tiết nằm sau nút mở; dự án có `more: true` nằm sau nút «Xem thêm». Nội dung giữ nguyên, bản in vẫn in đủ.
+**Lý do / ghi chú:** Trang trên điện thoại từ khoảng 24 màn còn 19 màn. `<head>` gắn lớp `vi-wait` để giấu trang tới khi `script.js` thay chữ xong, tối đa 1,5 giây. Luật chỉ dành cho màn hình phải ghi `@media screen and`, vì khổ A4 cũng hẹp dưới 900px. CV PDF chưa xuất lại: nội dung không đổi, chỉ khác thứ tự mục.
 
 ## [2026-12-29] — Thanh menu không còn xuống hai dòng
 **Agent/Người thực hiện:** Claude Code (Denis: "Sửa luôn thanh menu xuống dòng rồi đẩy")

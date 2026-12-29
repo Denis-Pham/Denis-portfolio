@@ -14,6 +14,14 @@
       var dark = saved ? saved === 'dark'
         : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      // The HTML ships in English: hold a Vietnamese visit until script.js has swapped the words
+      // (it removes .vi-wait), or 1.5s at most if that file never arrives.
+      var lang = new URLSearchParams(location.search).get('lang');
+      if (lang === 'vi' || (lang !== 'en' && localStorage.getItem('lang') === 'vi')) {
+        var root = document.documentElement;
+        root.lang = 'vi'; root.classList.add('vi-wait');
+        setTimeout(function () { root.classList.remove('vi-wait'); }, 1500);
+      }
     })();
   </script>
   <title>Denis Pham — Operations Excellence &amp; Performance Management</title>
@@ -34,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261230">
+  <link rel="stylesheet" href="style.css?v=20261230b">
   <style>
     /* ===== Theme tokens (Light Professional) ===== */
     :root {
@@ -139,6 +147,7 @@
       font-weight: 400;
       overflow-x: hidden;
     }
+    .vi-wait body > * { display: none !important; } /* see the language check in <head> */
     img, svg { max-width: 100%; height: auto; }
     /* Serif headings stay (portfolio signature) — tracking tightened per Notion's
        "more negative the larger the size" display principle */
@@ -684,7 +693,7 @@
       display: grid;
       grid-template-columns: 1.2fr 1fr;
       gap: 48px;
-      align-items: center;
+      align-items: start;
       /* the page's anchor artifact gets a true Notion white card — opaque
          --surface stays solid above the 3D wireframe while the band is glass */
       background: var(--surface);
@@ -693,6 +702,12 @@
       padding: 36px 40px;
       box-shadow: var(--shadow-2);
     }
+    /* wide screens: picture, numbers and link on the left; the story on the right */
+    @media screen and (min-width: 901px) {
+      .featured-project-card { grid-template-rows: auto 1fr; row-gap: 0; }
+      .featured-project-content { grid-column: 2; grid-row: 1 / span 2; }
+    }
+    .featured-figure .project-note { margin: 10px 0 0; font-size: 12px; color: var(--soft); }
     .featured-project-thumb {
       aspect-ratio: 16 / 10;
       border-radius: 14px;
@@ -709,7 +724,7 @@
       margin: 8px 0 14px;
     }
     .featured-project-content p { color: var(--muted); font-size: 16px; margin: 0 0 22px; line-height: 1.7; max-width: 60ch; }
-    .featured-project-content .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+    .featured-side .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
     .tag {
       font-size: 12px; padding: 4px 11px;
       font-weight: 500;
@@ -718,7 +733,7 @@
       line-height: 1.5;
       white-space: nowrap; /* a tag never breaks across lines — the row wraps instead */
     }
-    .featured-project-content .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .featured-side .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
     /* Featured project metrics — bento tiles inside the white card */
     .featured-metrics {
@@ -809,7 +824,22 @@
       .project-card--lead .project-body h3 { font-size: 20px; }
       .project-card--lead .project-body p { font-size: 15px; max-width: 62ch; }
       .project-card--wide { grid-column: span 2; }
-      .project-card--wide .project-items { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+      /* wide card: picture beside the summary, list underneath — as tall as the narrow card next to it */
+      .project-card--wide { display: block; }
+      .project-card--wide .project-thumb { float: left; width: 56%; margin-right: 24px; border-right: 1px solid var(--border); border-bottom-right-radius: 12px; }
+      .project-card--wide .project-body { display: block; }
+      .project-card--wide .project-body > p:not(.project-note) { display: flow-root; } /* never slips under the picture */
+      .project-card--wide .project-items { clear: both; padding-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+    }
+
+    /* ===== "Show more": older roles keep their headline, further projects wait behind the button ===== */
+    .more-btn { display: flex; margin: 28px auto 0; min-height: 44px; }
+    .more-btn:empty { display: none; }
+    @media screen { /* paper always gets everything, in the original order */
+      .project-card.is-more { order: 1; }
+      .is-short .project-card.is-more, .is-short .timeline-item.is-more ul { display: none; }
+      .is-short .timeline-item.is-more { padding-bottom: 22px; }
+      .is-short .timeline-item.is-more .company { margin-bottom: 0; }
     }
 
     /* ===== EDUCATION ===== */
@@ -895,7 +925,7 @@
     .goodfit-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--accent-3); font-weight: 700; }
 
     /* ===== Featured evidence — Context · Problem · My role ===== */
-    .evidence { margin: 0 0 22px; display: grid; gap: 0; }
+    .evidence { margin: 0; display: grid; gap: 0; }
     .evidence > div {
       display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: start;
       padding: 12px 0; border-top: 1px solid var(--border);
@@ -983,6 +1013,11 @@
       .loop-card { max-width: 380px; }
       .featured-project-card { grid-template-columns: 1fr; gap: 28px; }
     }
+    @media screen and (max-width: 900px) { /* 'screen and': an A4 page is this narrow too */
+      .featured-metrics { margin-top: 0; }
+      .project-body .actions a { min-height: 44px; } /* thumb-sized */
+      .contact .email-plain a { display: inline-block; padding: 12px 0; }
+    }
     @media (max-width: 960px) {
       nav.links a { margin-left: 18px; font-size: 13px; }
       nav.links .lang-toggle { margin-left: 8px; }
@@ -994,8 +1029,15 @@
     @media (max-width: 600px) {
       .wrap { padding: 0 18px; }
       section { padding: 56px 0; }
-      .hero { padding: 60px 0 56px; }
-      .hero .cta .btn { width: 100%; justify-content: center; }
+      /* the three buttons sit above the numbers, inside the first screen */
+      .hero { padding: 52px 0 56px; }
+      .hero > .wrap { display: flex; flex-direction: column; }
+      .hero .eyebrow { align-self: flex-start; margin-bottom: 20px; }
+      .hero-stats, .hero-meta, .hero-tech { order: 1; }
+      .hero-stats { margin-top: 0; }
+      .hero .cta { display: grid; grid-template-columns: 1fr 1fr; margin: 18px 0 32px; }
+      .hero .cta .btn { min-height: 46px; padding-inline: 12px; justify-content: center; }
+      .hero .cta .btn-primary { grid-column: 1 / -1; }
       .hero-meta { flex-direction: column; gap: 10px; }
       .hero-stats { grid-template-columns: repeat(2, 1fr); } /* gap stays 0 — hairline dividers, not gaps */
       .hero-stats .stat { padding: 14px 14px 12px; }
@@ -1217,24 +1259,13 @@
   </section>
 
   <!-- ===== SKILLS ===== -->
-  <section id="skills" style="background: var(--surface-glass);">
+  <section id="skills">
     <div class="stores" data-scene="tools" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <p class="section-kicker">Skills</p>
       <h2>What I bring</h2>
       <p class="section-lede">Tools and techniques I use day-to-day, organized by area.</p>
       <div class="skills-grid" id="skills-grid"></div>
-    </div>
-  </section>
-
-  <!-- ===== EXPERIENCE ===== -->
-  <section id="experience">
-    <div class="stores" data-scene="steps" aria-hidden="true"><canvas></canvas></div>
-    <div class="wrap">
-      <p class="section-kicker">Experience</p>
-      <h2>Where I've worked</h2>
-      <p class="section-lede">A decade across quality systems, project management and retail operations — now running the performance system for Hasaki's Cosmetics division.</p>
-      <div class="timeline" id="timeline"></div>
     </div>
   </section>
 
@@ -1248,6 +1279,18 @@
     </div>
   </section>
 
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience" style="background: var(--surface-glass);">
+    <div class="stores" data-scene="steps" aria-hidden="true"><canvas></canvas></div>
+    <div class="wrap">
+      <p class="section-kicker">Experience</p>
+      <h2>Where I've worked</h2>
+      <p class="section-lede">A decade across quality systems, project management and retail operations — now running the performance system for Hasaki's Cosmetics division.</p>
+      <div class="timeline" id="timeline"></div>
+      <button type="button" class="btn btn-secondary more-btn" data-more="timeline"></button>
+    </div>
+  </section>
+
   <!-- ===== PROJECTS ===== -->
   <section id="projects">
     <div class="stores" data-scene="screens" aria-hidden="true"><canvas></canvas></div>
@@ -1256,6 +1299,7 @@
       <h2>Selected work</h2>
       <p class="section-lede">Internal tools, dashboards, and side projects.</p>
       <div class="projects-grid" id="projects-grid"></div>
+      <button type="button" class="btn btn-secondary more-btn" data-more="projects-grid"></button>
     </div>
   </section>
 
@@ -1300,7 +1344,7 @@
   </footer>
 
   <!-- ?v= busts browser caches when these files change — bump on each deploy touching JS -->
-  <script src="script.js?v=20261229"></script>
+  <script src="script.js?v=20261230"></script>
   <!-- Coloured 3D models beside the text (stores-3d.js) — Three.js via CDN import map, no build step.
        Loads lazily after first paint; skipped on mobile / no-WebGL. -->
   <script type="importmap">
@@ -1314,6 +1358,6 @@
   <!-- Scroll choreography — GSAP + ScrollTrigger via CDN, graceful no-op if blocked -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="scroll-fx.js?v=20261230"></script>
+  <script src="scroll-fx.js?v=20261230b"></script>
 </body>
 </html>
