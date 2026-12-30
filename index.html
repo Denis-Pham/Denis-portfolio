@@ -610,7 +610,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 24px;
-      transition: all 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s; /* not "all": it would lag the scroll reveal */
     }
     .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-1); }
     .skill-card h3 { font-size: 18px; margin: 0 0 14px; font-family: 'Inter', sans-serif; font-weight: 600; }
@@ -783,7 +783,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      transition: all 0.25s;
+      transition: border-color 0.25s, box-shadow 0.25s; /* not "all": see .skill-card */
       display: flex; flex-direction: column;
     }
     .project-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-2); }

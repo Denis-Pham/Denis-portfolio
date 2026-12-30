@@ -59,6 +59,13 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-30] — Thẻ Kỹ năng và Dự án hiện nhanh như các khối khác khi cuộn
+**Agent/Người thực hiện:** Claude Code
+**Files thay đổi:** index.html
+**Nội dung:**
+- `.skill-card` và `.project-card` dùng `transition: all`, nên mỗi bước mờ → rõ của GSAP lại bị CSS làm chậm thêm 0,2–0,25 giây. Giờ chỉ còn chuyển màu viền và đổ bóng.
+**Lý do / ghi chú:** Cuộn 1.000 px/giây: thẻ đọc được sau khoảng 0,22 giây thay vì 0,5 giây. Thẻ nào nằm trong danh sách `REVEAL` của `scroll-fx.js` thì đừng dùng `transition: all`.
+
 ## [2026-12-30] — Tự chọn ngôn ngữ theo trình duyệt, nút case study lên gần tên dự án
 **Agent/Người thực hiện:** Claude Code (Denis: "Làm bản thử bốn chỗ còn lại", "Ưng, đẩy lên")
 **Files thay đổi:** index.html, script.js, case-study.html, case-study.js, projects/bills-heatmap.svg; bump script.js ?v=20261230e, case-study.js ?v=20261230
