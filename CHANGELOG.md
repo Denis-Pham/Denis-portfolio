@@ -59,6 +59,16 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-30] — Nút case study cạnh tên dự án, ô số nói rõ nhịp cập nhật, menu đứng yên lúc mở
+**Agent/Người thực hiện:** Claude Code (Denis: "Ưng, đẩy lên")
+**Files thay đổi:** index.html, script.js, scroll-fx.js
+**Nội dung:**
+- Dự án nổi bật: nút «Xem case study» nằm ngay dưới tên dự án ở mọi cỡ màn (trước đây trên máy tính nó ở cuối cột trái, phải cuộn thêm mới thấy).
+- Ô số cập nhật KPI: «5 ngày → hằng ngày» thành «hằng tháng → hằng ngày»; 5 ngày ghi là thời gian chạy Excel. Dòng Vấn đề trong thẻ sửa theo.
+- Menu máy tính: viên thuốc tím không trượt lúc mở trang, cả hàng menu không còn nhích 36 px khi `scroll-fx.js` chạy (nền nút Liên hệ dự phòng giờ vẽ bằng `::before`, không chiếm chỗ).
+- Giới thiệu: đoạn đầu còn một câu, bỏ phần kể lại vòng lặp vì thẻ bên cạnh đã có.
+**Lý do / ghi chú:** Hai con số trong một ô phải cùng loại: nhịp so với nhịp, thời gian so với thời gian.
+
 ## [2026-12-30] — Thẻ Kỹ năng và Dự án hiện nhanh như các khối khác khi cuộn
 **Agent/Người thực hiện:** Claude Code
 **Files thay đổi:** index.html

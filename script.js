@@ -222,8 +222,8 @@ const projects = [
     evidence: {
       context: { en: "Hasaki's Cosmetics division scores 300+ stores on how well they run — numbers that feed real monthly performance reviews.",
                  vi: 'Khối Cosmetics của Hasaki chấm điểm 300+ cửa hàng theo mức độ vận hành — số liệu phục vụ đánh giá hiệu suất hằng tháng thật.' },
-      problem: { en: 'Scores lived in hand-compiled Excel: ~5 days to refresh, no single basis to compare stores, and quietly accumulating errors.',
-                 vi: 'Điểm số nằm trong Excel tổng hợp tay: ~5 ngày mới cập nhật, không có chuẩn chung để so sánh, và âm thầm tích lũy sai số.' },
+      problem: { en: 'Scores lived in hand-compiled Excel: a month-start run of ~5 days, no single basis to compare stores, and quietly accumulating errors.',
+                 vi: 'Điểm số nằm trong Excel tổng hợp tay: mỗi đầu tháng chạy một đợt mất ~5 ngày, không có chuẩn chung để so sánh, và âm thầm tích lũy sai số.' },
       role: { en: "I designed the KPI framework, reviewed the formulas with BOM/BOD, worked with the tech team's BA to automate calculation and recording — and built the dashboard myself with Claude Code.",
               vi: 'Tôi thiết kế khung KPI, rà soát công thức cùng BOM/BOD, phối hợp BA team tech tự động hóa tính toán & ghi nhận — và tự xây dashboard bằng Claude Code.' }
     },
@@ -231,8 +231,8 @@ const projects = [
     // metrics show as 3 stat boxes on the Featured Project card. Only added to projects[0].
     // `was` renders as a struck-through old value above the new one — before/after at a glance
     metrics: [
-      { was: { en: '5 days', vi: '5 ngày' }, value: { en: 'daily', vi: 'hằng ngày' },
-        label: { en: 'KPI refresh (was monthly batch)', vi: 'Cập nhật KPI (trước: chạy đầu tháng)' } },
+      { was: { en: 'monthly', vi: 'hằng tháng' }, value: { en: 'daily', vi: 'hằng ngày' },
+        label: { en: 'KPI refresh, 300+ stores', vi: 'Nhịp cập nhật KPI trên 300+ cửa hàng' } },
       { was: { en: '3 days', vi: '3 ngày' }, value: { en: '30 min', vi: '30 phút' },
         label: { en: 'To build the monthly report', vi: 'Thời gian làm báo cáo tháng' } },
       { value: '50+ KPIs', label: { en: 'Across 100+ data fields', vi: 'Trên 100+ trường dữ liệu' } }
@@ -610,7 +610,7 @@ function renderFeaturedProject() {
     </dl>
   ` : '';
 
-  // Footer CTA → the data-driven case-study page (case-study.html?id=<slug>)
+  // CTA right under the name → the data-driven case-study page (case-study.html?id=<slug>)
   const caseCtaHTML = p.caseStudyId ? `
     <div class="featured-cta">
       <a class="btn btn-primary" href="case-study.html?id=${p.caseStudyId}">${t({ en: 'View case study →', vi: 'Xem case study →' })}</a>
@@ -625,6 +625,7 @@ function renderFeaturedProject() {
     </div>
     <div class="featured-project-content">
       <h3>${t(p.title)}</h3>
+      ${caseCtaHTML}
       <p>${t(p.summary)}</p>
       ${evidenceHTML}
     </div>
@@ -632,7 +633,6 @@ function renderFeaturedProject() {
       ${metricsHTML}
       <div class="tags">${p.tags.map(tagHTML).join('')}</div>
       <div class="actions">${renderProjectActions(p)}</div>
-      ${caseCtaHTML}
     </div>
   `;
 }
@@ -747,9 +747,9 @@ const UI_I18N = [
     en: '⏱ <strong>10+ years</strong> in quality, operations &amp; performance',
     vi: '⏱ <strong>10+ năm</strong> trong chất lượng, vận hành &amp; hiệu suất' },
   { sel: '.hero-stats .stat:nth-child(1) .stat-label', en: 'Retail stores tracked', vi: 'Cửa hàng đang theo dõi' },
-  { sel: '.hero-stats .stat:nth-child(2) .stat-value .was', en: '5 days', vi: '5 ngày' },
+  { sel: '.hero-stats .stat:nth-child(2) .stat-value .was', en: 'monthly', vi: 'hằng tháng' },
   { sel: '.hero-stats .stat:nth-child(2) .stat-value .unit', en: 'daily', vi: 'hằng ngày' },
-  { sel: '.hero-stats .stat:nth-child(2) .stat-label', en: 'KPI refresh — monthly Excel batch → daily', vi: 'Cập nhật KPI — Excel đầu tháng → hằng ngày' },
+  { sel: '.hero-stats .stat:nth-child(2) .stat-label', en: 'KPI refresh — was a 5-day Excel run', vi: 'Cập nhật KPI — trước: chạy Excel mất 5 ngày' },
   { sel: '.hero-stats .stat:nth-child(3) .stat-value .was', en: '3 days', vi: '3 ngày' },
   { sel: '.hero-stats .stat:nth-child(3) .stat-value .unit', en: ' min', vi: ' phút' },
   { sel: '.hero-stats .stat:nth-child(3) .stat-label', en: 'Monthly report prep time', vi: 'Thời gian làm báo cáo hằng tháng' },
@@ -776,8 +776,8 @@ const UI_I18N = [
   { sel: '.loop-card .loop-step:nth-child(6) small', en: 'daily, across 300+ stores', vi: 'cập nhật hằng ngày, trên 300+ cửa hàng' },
   { sel: '.loop-card .loop-return', en: '↻ KPI results improve the next SOP', vi: '↻ Kết quả KPI giúp cải tiến chu kỳ SOP tiếp theo' },
   { sel: '.about-text p:nth-of-type(1)', html: true,
-    en: 'I run the performance system for Hasaki Vietnam\'s Cosmetics division, end to end: I <span class="hl">manage the SOP system</span> that defines how stores operate, turn it into daily task workflows, then measure the results with the <span class="hl">KPI framework I designed</span> — the same numbers that drive monthly performance reviews. One owner for the whole loop keeps the standards, the tasks, and the scores aligned.',
-    vi: 'Tại khối Cosmetics của Hasaki Việt Nam, tôi vận hành hệ thống đo lường hiệu suất từ đầu đến cuối: tôi <span class="hl">quản lý hệ thống SOP</span> xác định cách cửa hàng vận hành, chuyển thành workflow công việc hằng ngày, rồi đo mức độ thực thi bằng <span class="hl">khung KPI tôi thiết kế</span> — chính dữ liệu phục vụ đánh giá hiệu suất hằng tháng. Khi một người nắm toàn bộ vòng lặp, tiêu chuẩn, công việc và điểm số được giữ nhất quán với nhau.' },
+    en: 'At Hasaki Vietnam\'s Cosmetics division, I <span class="hl">manage the SOP system</span> and score stores with the <span class="hl">KPI framework I designed</span> — the same numbers that drive monthly performance reviews.',
+    vi: 'Tại khối Cosmetics của Hasaki Việt Nam, tôi <span class="hl">quản lý hệ thống SOP</span> và chấm điểm cửa hàng bằng <span class="hl">khung KPI tôi thiết kế</span> — chính dữ liệu phục vụ đánh giá hiệu suất hằng tháng.' },
   { sel: '.about-text p:nth-of-type(2)', html: true,
     en: 'That system thinking comes from <span class="hl">six years of QA/QC</span> across manufacturing, retail and education, then project management at a game studio before moving into retail performance. My toolbox: advanced Excel, Python pandas, and <span class="hl">Claude Code</span> for building practical internal tools quickly.',
     vi: 'Tư duy hệ thống đó đến từ <span class="hl">sáu năm QA/QC</span> trong sản xuất, bán lẻ và giáo dục, rồi quản lý dự án ở một studio game trước khi chuyển sang mảng hiệu suất bán lẻ. Bộ công cụ hằng ngày: Excel nâng cao, Python pandas và <span class="hl">Claude Code</span> để xây nhanh các công cụ nội bộ phục vụ công việc.' },

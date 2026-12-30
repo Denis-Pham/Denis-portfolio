@@ -76,6 +76,7 @@
   if (nav && (window.matchMedia('(min-width: 601px)').matches || forceSpy)) {
     const pill = document.createElement('span');
     pill.className = 'nav-pill';
+    pill.style.transition = 'none'; // sits still while the page loads; slides only once loaded
     nav.prepend(pill);
     document.body.classList.add('spy-on'); // hands the CTA paint over to the pill
 
@@ -120,7 +121,11 @@
     window.addEventListener('resize', () => { if (activeLink) placePill(activeLink); });
     // rest position immediately, then re-measure once fonts/layout settle
     setActive(restLink, true);
-    window.addEventListener('load', () => { if (activeLink) placePill(activeLink); });
+    window.addEventListener('load', () => {
+      if (activeLink) placePill(activeLink);
+      void pill.offsetWidth; // commit the position before the slide is switched back on
+      pill.style.transition = '';
+    });
   }
 
   // re-measure triggers once data-driven sections (script.js) have laid out
