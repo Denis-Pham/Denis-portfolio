@@ -14,11 +14,11 @@
 // Switching language stores the choice and reloads — scroll-fx splits
 // headings into spans at load, so a clean reload beats live re-rendering.
 // ?lang=vi|en wins (used by the headless-Chrome CV export to print each language);
-// otherwise fall back to the saved choice, default English.
+// otherwise the saved choice, then the browser's language, then English.
 const urlLang = new URLSearchParams(location.search).get('lang');
 const LANG = (urlLang === 'en' || urlLang === 'vi')
   ? urlLang
-  : (localStorage.getItem('lang') === 'vi' ? 'vi' : 'en');
+  : (/^vi/i.test(localStorage.getItem('lang') || navigator.language) ? 'vi' : 'en');
 // Remember a ?lang= link like a button click, so demo / case-study round trips keep it.
 if (urlLang === LANG) localStorage.setItem('lang', LANG);
 document.documentElement.lang = LANG;

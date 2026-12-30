@@ -36,7 +36,8 @@
   <!-- side panel: cash calculator -->
   <rect x="470" y="68" width="146" height="308" rx="10" fill="#ffffff" stroke="#e6e4e0"/>
   <rect x="486" y="86" width="90" height="11" rx="3" fill="#6b6964"/>
-  <text x="486" y="150" font-size="26" font-weight="700" fill="#0d9488">₫ 84.5M</text>
+  <text x="486" y="150" font-size="26" font-weight="700" fill="#0d9488">₫</text>
+  <rect x="510" y="131" width="76" height="19" rx="5" fill="#0d9488"/>
   <rect x="486" y="170" width="110" height="9" rx="3" fill="#d6d4d0"/>
   <rect x="486" y="190" width="86" height="9" rx="3" fill="#d6d4d0"/>
   <rect x="486" y="226" width="114" height="34" rx="8" fill="#ccfbf1"/>

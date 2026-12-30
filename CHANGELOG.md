@@ -59,6 +59,16 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-30] — Tự chọn ngôn ngữ theo trình duyệt, nút case study lên gần tên dự án
+**Agent/Người thực hiện:** Claude Code (Denis: "Làm bản thử bốn chỗ còn lại", "Ưng, đẩy lên")
+**Files thay đổi:** index.html, script.js, case-study.html, case-study.js, projects/bills-heatmap.svg; bump script.js ?v=20261230e, case-study.js ?v=20261230
+**Nội dung:**
+- Ngôn ngữ: `?lang=` → lựa chọn đã lưu → ngôn ngữ trình duyệt → EN. Trình duyệt tiếng Việt vào lần đầu thấy ngay bản VI, cả ở trang case study.
+- Màn hình ≤900px: hình minh họa và nút «Xem case study» của dự án KPI nằm ngay dưới tên dự án. Máy tính giữ nguyên.
+- Mục Liên hệ: ba dòng gợi ý thành danh sách chấm đầu dòng, không còn giống nút bấm.
+- Hình minh họa Bills Dashboard: thay con số bằng khối màu để không bị hiểu là số liệu thật.
+**Lý do / ghi chú:** Ở 390×812, trước đây phải lướt thêm khoảng 1,2 màn mới tới nút case study. Lệnh in CV nên luôn kèm `?lang=vi|en`, vì không kèm thì bản in theo ngôn ngữ trình duyệt.
+
 ## [2026-12-30] — Dấu nặng trong tên không còn bị cắt đáy
 **Agent/Người thực hiện:** Claude Code (Denis: "Đẩy luôn")
 **Files thay đổi:** index.html

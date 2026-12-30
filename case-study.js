@@ -11,7 +11,7 @@
 const urlLang = new URLSearchParams(location.search).get('lang');
 let LANG = (urlLang === 'en' || urlLang === 'vi')
   ? urlLang
-  : (localStorage.getItem('lang') === 'vi' ? 'vi' : 'en');
+  : (/^vi/i.test(localStorage.getItem('lang') || navigator.language) ? 'vi' : 'en');
 // Remember a ?lang= link like a button click, so going back to the portfolio keeps it.
 if (urlLang === LANG) localStorage.setItem('lang', LANG);
 const t = v => (v && typeof v === 'object' && !Array.isArray(v) && ('en' in v || 'vi' in v)) ? v[LANG] : v;

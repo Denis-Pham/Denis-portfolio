@@ -17,7 +17,7 @@
       // The HTML ships in English: hold a Vietnamese visit until script.js has swapped the words
       // (it removes .vi-wait), or 1.5s at most if that file never arrives.
       var lang = new URLSearchParams(location.search).get('lang');
-      if (lang === 'vi' || (lang !== 'en' && localStorage.getItem('lang') === 'vi')) {
+      if (lang === 'vi' || (lang !== 'en' && /^vi/i.test(localStorage.getItem('lang') || navigator.language))) {
         var root = document.documentElement;
         root.lang = 'vi'; root.classList.add('vi-wait');
         setTimeout(function () { root.classList.remove('vi-wait'); }, 1500);
@@ -964,15 +964,11 @@
       animation: pulse 2s ease-in-out infinite;
     }
     .contact-reasons {
-      list-style: none; padding: 0; margin: 26px auto 30px;
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 720px;
+      width: fit-content; margin: 26px auto 30px; padding-left: 20px;
+      text-align: left; font-size: 15px; line-height: 1.6; color: var(--fg);
     }
-    .contact-reasons li {
-      font-size: 13.5px; font-weight: 500; color: var(--fg);
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-pill); padding: 8px 16px;
-      box-shadow: var(--shadow-1);
-    }
+    .contact-reasons li { padding: 3px 0; }
+    .contact-reasons li::marker { color: var(--accent); }
     .contact p.contact-next { font-size: 14px; margin: 22px auto 0; }
 
     /* ===== Mobile nav — burger + slide-down menu (≤820px) ===== */
@@ -1025,6 +1021,14 @@
     }
     @media screen and (max-width: 900px) { /* 'screen and': an A4 page is this narrow too */
       .featured-metrics { margin-top: 0; }
+      /* one column: the case-study button follows the name, not the whole story */
+      .featured-project-card { gap: 0; }
+      .featured-project-content, .featured-side { display: contents; }
+      .featured-figure, .featured-project-content h3, .featured-cta { order: -1; }
+      .featured-figure { margin-bottom: 8px; }
+      .featured-cta { margin: 0 0 22px; }
+      .evidence { margin-bottom: 28px; }
+      .featured-side .tags { margin-bottom: 0; }
       .project-body .actions a { min-height: 44px; } /* thumb-sized */
       .contact .email-plain a { display: inline-block; padding: 12px 0; }
     }
@@ -1355,7 +1359,7 @@
   </footer>
 
   <!-- ?v= busts browser caches when these files change — bump on each deploy touching JS -->
-  <script src="script.js?v=20261230d"></script>
+  <script src="script.js?v=20261230e"></script>
   <!-- Coloured 3D models beside the text (stores-3d.js) — Three.js via CDN import map, no build step.
        Loads lazily after first paint; skipped on mobile / no-WebGL. -->
   <script type="importmap">
