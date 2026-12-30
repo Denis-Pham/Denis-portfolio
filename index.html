@@ -522,7 +522,7 @@
     .hero h1 {
       font-size: clamp(44px, 6.5vw, 76px);
       line-height: 1.05;
-      margin: 0 0 14px;
+      margin: 0 0 calc(14px - 0.15em); padding-bottom: 0.15em; /* gradient text is cut at the box edge: leave room for the dot under "ạ" */
       letter-spacing: -0.035em;
     }
     /* role demoted to an uppercase kicker — the serif thesis line carries the hero */

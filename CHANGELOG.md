@@ -59,6 +59,13 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-30] — Dấu nặng trong tên không còn bị cắt đáy
+**Agent/Người thực hiện:** Claude Code (Denis: "Đẩy luôn")
+**Files thay đổi:** index.html
+**Nội dung:**
+- Tên ở màn đầu tô màu chuyển bằng `background-clip: text`, nên phần chữ thò ra ngoài hộp bị mất. Với `line-height: 1.05`, dấu nặng dưới chữ «ạ» bị cắt đáy.
+- `.hero h1` thêm `padding-bottom: 0.15em` và bớt đúng chừng đó ở lề dưới, nên bố cục không xê dịch.
+
 ## [2026-12-30] — Kỹ năng gọn trên điện thoại, dự án công việc hiện sẵn
 **Agent/Người thực hiện:** Claude Code (Denis: "Làm bản thử bốn chỗ còn lại", "Ưng, đẩy lên")
 **Files thay đổi:** index.html, script.js; EDIT-CONTENT.md, DESIGN-SYSTEM-PROMPT.md; bump script.js ?v=20261230d
