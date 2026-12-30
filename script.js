@@ -285,7 +285,6 @@ const projects = [
     links: { live: '', github: '', caseStudy: '' }
   },
   {
-    more: true,
     title: { en: 'Operations Workflows', vi: 'Bộ Quy trình Vận hành' },
     summary: {
       en: "Standardized, auditable workflows I've built from zero — and keep improving — for recurring retail-operations events, separate from the daily task-execution system. Each breaks into assigned, tracked tasks so every site runs to the same standard. Four examples:",
@@ -308,7 +307,6 @@ const projects = [
     links: { live: '', github: '', caseStudy: '' }
   },
   {
-    more: true,
     title: 'Bills Dashboard',
     summary: {
       en: 'Another control board in the KPI toolkit: turns raw payment-receipt files into a heatmap of bills × hour × day of the week, plus a cash-deposit calculator. FastAPI backend + static frontend.',
@@ -321,7 +319,6 @@ const projects = [
     links: { live: '', github: '', caseStudy: '' }
   },
   {
-    more: true,
     title: { en: 'Skill Review Dashboard', vi: 'Dashboard Kế hoạch Xử lý Skill' },
     summary: {
       en: 'One board for cleaning up the Retail training-skill catalogue. Every skill gets a decision: keep, merge, cut, use as reference or review. The board flags duplicates and conflicts between documents and skills, and tracks the training plan and its results. It updates from Google Sheets and exports to Excel.',
@@ -334,6 +331,7 @@ const projects = [
     links: { live: '', github: '', caseStudy: '' }
   },
   {
+    more: true,
     title: { en: 'Family Hub — Home Management App', vi: 'Family Hub — App Quản lý Việc nhà' },
     summary: {
       en: 'The app my family uses every day to run the house, on our phones. I host it on a Mac mini at home. Try the demo: it is the same interface, filled with sample data.',
@@ -371,6 +369,7 @@ const projects = [
     links: { live: '', github: '', caseStudy: '' }
   },
   {
+    more: true,
     title: { en: 'Teaching Planner', vi: 'Sổ tay Giảng dạy' },
     summary: {
       en: 'A planner I built for a college lecturer: today\'s classes, tasks for each class, exam duty and teaching hours per pay period. It reads the faculty timetable from Excel or a photo and picks out that lecturer\'s sessions, and it understands plain sentences such as "Thursday 13:30 faculty meeting".',
@@ -664,15 +663,18 @@ function renderProjects() {
   }).join('');
 }
 
-// "Show more" under the timeline and the project grid. What folds: roles after the second one
-// (headline stays) and projects marked `more: true`. Printing ignores it (see index.html).
+// "Show more" under the skills (phones only), the timeline and the project grid. What folds: skill
+// lists, roles after the second one (headline stays) and projects marked `more: true`, which are
+// the side projects. Printing ignores it (see index.html).
 function setupMore() {
   document.querySelectorAll('.more-btn').forEach(btn => {
     const box = document.getElementById(btn.dataset.more);
     const n = box.querySelectorAll('.is-more').length;
-    const label = btn.dataset.more === 'timeline'
-      ? { en: `Show details of ${n} earlier roles`, vi: `Xem chi tiết ${n} công việc trước đó` }
-      : { en: `Show ${n} more projects`, vi: `Xem thêm ${n} dự án` };
+    const label = {
+      'skills-grid': { en: 'Show what each area covers', vi: 'Xem chi tiết từng nhóm' },
+      timeline: { en: `Show details of ${n} earlier roles`, vi: `Xem chi tiết ${n} công việc trước đó` },
+      'projects-grid': { en: `Show ${n} side projects, with demos`, vi: `Xem thêm ${n} dự án cá nhân, có demo` }
+    }[btn.dataset.more];
     const set = open => {
       box.classList.toggle('is-short', !open);
       btn.setAttribute('aria-expanded', String(open));
@@ -796,7 +798,7 @@ const UI_I18N = [
   { sel: '#education .section-kicker', en: 'Education', vi: 'Học vấn' },
   { sel: '#education h2', en: 'Background', vi: 'Nền tảng' },
   // contact
-  { sel: '.contact-avail .avail-badge', en: 'Available for new projects', vi: 'Đang nhận dự án mới' },
+  { sel: '.contact-avail .avail-badge', en: 'Open to new opportunities', vi: 'Sẵn sàng cho cơ hội mới' },
   { sel: '#contact .section-kicker', en: 'Contact', vi: 'Liên hệ' },
   { sel: '#contact h2', en: "Let's talk.", vi: 'Cùng trò chuyện nhé.' },
   { sel: '#contact .contact-body',

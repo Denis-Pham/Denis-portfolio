@@ -59,6 +59,17 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-30] — Kỹ năng gọn trên điện thoại, dự án công việc hiện sẵn
+**Agent/Người thực hiện:** Claude Code (Denis: "Làm bản thử bốn chỗ còn lại", "Ưng, đẩy lên")
+**Files thay đổi:** index.html, script.js; EDIT-CONTENT.md, DESIGN-SYSTEM-PROMPT.md; bump script.js ?v=20261230d
+**Nội dung:**
+- Điện thoại (≤600px): sáu nhóm kỹ năng gập thành sáu dòng, danh sách nằm sau nút «Xem chi tiết từng nhóm». Máy tính vẫn hiện đủ, không có nút này.
+- Dự án công việc hiện sẵn cả. Bốn dự án cá nhân (`more: true`) nằm sau nút, chữ trên nút báo có demo.
+- Máy tính: khi danh sách đang thu gọn, thẻ cuối nằm ngang trọn hàng để không chừa hai ô trống.
+- Nhãn ở mục Liên hệ khớp câu đầu trang: «Sẵn sàng cho cơ hội mới».
+- Chú thích «hình minh họa» và chữ phụ (`--soft`) đậm hơn: tương phản 2,45 → 4,9 (sáng), 3,0 → 5,0 (tối).
+**Lý do / ghi chú:** Ở 390×812, mục Kỹ năng từ 2,7 còn 1 màn, dự án KPI hiện từ màn thứ 5 thay vì thứ 7. Bản in vẫn in đủ. Thêm dự án công việc ngay trước dự án cá nhân thì thẻ đó tự nhận kiểu nằm ngang; nếu hàng đã kín sẵn thì xem lại luật `:has(+ .is-more)`. `case-study.html` có biến `--soft` riêng, chưa đổi.
+
 ## [2026-12-30] — Menu sáng đúng mục sau khi bấm «Xem thêm»
 **Agent/Người thực hiện:** Claude Code
 **Files thay đổi:** scroll-fx.js, index.html

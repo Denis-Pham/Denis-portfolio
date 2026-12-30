@@ -10,7 +10,7 @@
 | Muốn sửa | Mở file | Tìm |
 |---|---|---|
 | Kinh nghiệm làm việc (bullet, chức danh, công ty, thời gian) | `script.js` | `const experience` |
-| Dự án (tên, mô tả, tag, link) | `script.js` | `const projects` (phần tử ĐẦU = Featured Project; `more: true` = nằm sau nút «Xem thêm») |
+| Dự án (tên, mô tả, tag, link) | `script.js` | `const projects` (phần tử ĐẦU = Featured Project; `more: true` = dự án cá nhân, nằm sau nút «Xem thêm») |
 | Kỹ năng | `script.js` | `const skills` |
 | Học vấn / chứng chỉ | `script.js` | `const education` |
 | Câu chữ "khung trang" — hero, About, tiêu đề section, Contact | **CẢ HAI NƠI**: bản EN trong `index.html` (tìm đúng câu tiếng Anh) **và** bản VI trong `script.js` → `const UI_I18N` | ví dụ tìm `Open to new opportunities` |

@@ -55,7 +55,7 @@
       --shadow-2: rgba(0,0,0,0.02) 0 1px 2px, rgba(0,0,0,0.03) 0 4px 8px, rgba(0,0,0,0.04) 0 10px 24px, rgba(0,0,0,0.05) 0 23px 52px;
       --fg: #1c1b1a;
       --muted: #6b6964;
-      --soft: #a8a5a0;
+      --soft: #73706b;
       --border: #e6e4e0;
       --border-strong: #d6d4d0;
       --accent: #2563eb;            /* blue — professional, tech */
@@ -104,7 +104,7 @@
       --shadow-2: rgba(0,0,0,0.30) 0 1px 2px, rgba(0,0,0,0.36) 0 4px 8px, rgba(0,0,0,0.44) 0 10px 24px, rgba(0,0,0,0.55) 0 23px 52px;
       --fg: #ededeb;
       --muted: #a4a09a;
-      --soft: #6f6c66;
+      --soft: #959189;
       --border: #36342f;
       --border-strong: #4a4742;
       --accent: #60a5fa;            /* brighter blue for contrast on dark */
@@ -818,11 +818,12 @@
        'screen and' keeps the printed CV grid untouched. */
     @media screen and (min-width: 1000px) {
       .projects-grid { grid-template-columns: repeat(3, 1fr); }
-      .project-card--lead { grid-column: 1 / -1; flex-direction: row; }
-      .project-card--lead .project-thumb { width: 38%; flex: none; aspect-ratio: auto; border-bottom: none; border-right: 1px solid var(--border); }
-      .project-card--lead .project-body { padding: 26px 30px; }
-      .project-card--lead .project-body h3 { font-size: 20px; }
-      .project-card--lead .project-body p { font-size: 15px; max-width: 62ch; }
+      /* the last card before the button also takes a full row: alone, it would leave two empty cells */
+      :is(.project-card--lead, .is-short .project-card:has(+ .is-more)) { grid-column: 1 / -1; flex-direction: row; }
+      :is(.project-card--lead, .is-short .project-card:has(+ .is-more)) .project-thumb { width: 38%; flex: none; aspect-ratio: auto; border-bottom: none; border-right: 1px solid var(--border); }
+      :is(.project-card--lead, .is-short .project-card:has(+ .is-more)) .project-body { padding: 26px 30px; }
+      :is(.project-card--lead, .is-short .project-card:has(+ .is-more)) .project-body h3 { font-size: 20px; }
+      :is(.project-card--lead, .is-short .project-card:has(+ .is-more)) .project-body p:not(.project-note) { font-size: 15px; max-width: 62ch; }
       .project-card--wide { grid-column: span 2; }
       /* wide card: picture beside the summary, list underneath — as tall as the narrow card next to it */
       .project-card--wide { display: block; }
@@ -840,6 +841,15 @@
       .is-short .project-card.is-more, .is-short .timeline-item.is-more ul { display: none; }
       .is-short .timeline-item.is-more { padding-bottom: 22px; }
       .is-short .timeline-item.is-more .company { margin-bottom: 0; }
+    }
+    /* phones: each skill area is one row, its list waits behind the button */
+    @media screen and (min-width: 601px) { .more-btn[data-more="skills-grid"] { display: none; } }
+    @media screen and (max-width: 600px) {
+      .skills-grid { gap: 10px; }
+      .skill-card { display: grid; grid-template-columns: 40px 1fr; align-items: center; column-gap: 14px; padding: 12px 16px; }
+      .skill-card .skill-icon, .skill-card h3 { margin: 0; }
+      .skill-card ul { grid-column: 1 / -1; margin-top: 8px; }
+      .is-short .skill-card ul { display: none; }
     }
 
     /* ===== EDUCATION ===== */
@@ -1266,6 +1276,7 @@
       <h2>What I bring</h2>
       <p class="section-lede">Tools and techniques I use day-to-day, organized by area.</p>
       <div class="skills-grid" id="skills-grid"></div>
+      <button type="button" class="btn btn-secondary more-btn" data-more="skills-grid"></button>
     </div>
   </section>
 
@@ -1318,7 +1329,7 @@
     <div class="stores" data-scene="talk" data-side="left" aria-hidden="true"><canvas></canvas></div>
     <div class="stores" data-scene="talk" data-side="right" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
-      <div class="contact-avail"><span class="avail-badge">Available for new projects</span></div>
+      <div class="contact-avail"><span class="avail-badge">Open to new opportunities</span></div>
       <p class="section-kicker">Contact</p>
       <h2>Let's talk.</h2>
       <p class="contact-body">Reach out about turning operations into metrics, building an internal tool, or a performance/KPI system that has to hold up in real reviews.</p>
@@ -1344,7 +1355,7 @@
   </footer>
 
   <!-- ?v= busts browser caches when these files change — bump on each deploy touching JS -->
-  <script src="script.js?v=20261230"></script>
+  <script src="script.js?v=20261230d"></script>
   <!-- Coloured 3D models beside the text (stores-3d.js) — Three.js via CDN import map, no build step.
        Loads lazily after first paint; skipped on mobile / no-WebGL. -->
   <script type="importmap">

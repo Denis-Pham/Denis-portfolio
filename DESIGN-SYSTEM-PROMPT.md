@@ -25,7 +25,7 @@ Theme = một bộ override biến CSS. Trang có 2 theme: light (mặc định)
 --surface-2: #f5f5f4;    /* tile phụ trong card */
 --fg: #1c1b1a;           /* chữ chính — near-black ấm */
 --muted: #6b6964;        /* chữ phụ */
---soft: #a8a5a0;         /* chữ mờ nhất */
+--soft: #73706b;         /* chữ mờ nhất */
 --border: #e6e4e0;  --border-strong: #d6d4d0;
 --accent: #2563eb;   --accent-soft: #dbeafe;  --accent-dark: #1d4ed8;   /* blue — chủ đạo */
 --accent-2: #7c3aed; --accent-2-soft: #ede9fe; --accent-2-dark: #6d28d9; /* violet */
@@ -40,7 +40,7 @@ Theme = một bộ override biến CSS. Trang có 2 theme: light (mặc định)
 ### Dark (`[data-theme="dark"]`)
 ```css
 --bg: #1a1a18; --surface: #242321; --surface-2: #2c2b28;
---fg: #ededeb; --muted: #a4a09a; --soft: #6f6c66;
+--fg: #ededeb; --muted: #a4a09a; --soft: #959189;
 --border: #36342f; --border-strong: #4a4742;
 --accent: #60a5fa; --accent-2: #a78bfa; --accent-3: #2dd4bf; --accent-4: #fbbf24; /* text-accent pastel sáng */
 --accent-*-soft: rgba(<accent>, 0.16);
