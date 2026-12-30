@@ -59,6 +59,13 @@ Xây dựng trang portfolio cá nhân hoàn chỉnh cho **Denis** — KPI Analys
 
 # 📅 Lịch sử update
 
+## [2026-12-30] — Menu sáng đúng mục sau khi bấm «Xem thêm»
+**Agent/Người thực hiện:** Claude Code
+**Files thay đổi:** scroll-fx.js, index.html
+**Nội dung:**
+- Bấm hai nút mở thêm, hoặc đổi cỡ cửa sổ ở giữa trang, thì menu và chấm bên trái sáng sai mục. Trang cuộn mượt (`scroll-behavior: smooth`) nên ScrollTrigger đo lại mốc khi chưa về đầu trang, mọi mốc lệch đúng bằng quãng đã cuộn. Giờ tắt cuộn mượt và ép trình duyệt áp dụng ngay trước khi đo.
+**Lý do / ghi chú:** đo 21 vị trí cho mỗi tình huống; trước khi sửa 18/21 sai, sau khi sửa 0/21.
+
 ## [2026-12-30] — Trang ngắn lại, nút chính vào màn đầu điện thoại
 **Agent/Người thực hiện:** Claude Code (Denis: "Thử cả sáu chỗ", "Ưng, đẩy lên")
 **Files thay đổi:** index.html, style.css, script.js, scroll-fx.js, projects/kpi-dashboard.svg; README.md, EDIT-CONTENT.md, DESIGN-SYSTEM-PROMPT.md; bump script.js ?v=20261230, style.css và scroll-fx.js ?v=20261230b

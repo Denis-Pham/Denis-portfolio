@@ -16,6 +16,12 @@
   if (reduced || printMode || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
   gsap.registerPlugin(ScrollTrigger);
 
+  // To measure, ScrollTrigger turns CSS smooth scrolling off and jumps to the top. Chrome only
+  // applies the first part after a layout read; without it a refresh mid-page (show more, window
+  // resize) shifts every trigger by the scrolled distance. ScrollTrigger restores "smooth" itself.
+  const root = document.documentElement;
+  ScrollTrigger.addEventListener('refreshInit', () => { root.style.scrollBehavior = 'auto'; void root.offsetHeight; });
+
   // ---------- reading progress bar ----------
   gsap.to('#progress', {
     scaleX: 1, ease: 'none',
